@@ -1,0 +1,53 @@
+---
+/**
+ * Consistent eyebrow + display title + optional lead paragraph.
+ * Pass the title as the default slot so you can add <em> highlights.
+ */
+import Sparkle from "./Sparkle.astro";
+
+interface Props {
+  eyebrow: string;
+  lead?: string;
+  align?: "left" | "center";
+  tone?: "light" | "night";
+  class?: string;
+}
+
+const { eyebrow, lead, align = "left", tone = "light", class: className = "" } = Astro.props;
+const centered = align === "center";
+const night = tone === "night";
+---
+
+<div class:list={["max-w-2xl", centered && "mx-auto text-center", className]}>
+  <p
+    class:list={[
+      "inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.18em] uppercase",
+      night ? "text-night-gold" : "text-rose",
+    ]}
+  >
+    <Sparkle class:list={["size-3.5", night ? "text-night-pink" : "text-blossom"]} />
+    {eyebrow}
+  </p>
+
+  <h2
+    class:list={[
+      "mt-4 font-display text-[clamp(2.25rem,5vw,3.6rem)] leading-[1.02] font-black tracking-[-0.03em] text-balance",
+      night ? "text-night-text" : "text-ink",
+    ]}
+  >
+    <slot />
+  </h2>
+
+  {
+    lead && (
+      <p
+        class:list={[
+          "mt-5 text-[17px] leading-relaxed text-pretty sm:text-lg",
+          night ? "text-night-muted" : "text-mulberry",
+        ]}
+      >
+        {lead}
+      </p>
+    )
+  }
+</div>

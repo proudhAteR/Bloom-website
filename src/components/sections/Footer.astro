@@ -1,0 +1,79 @@
+---
+import Container from "@/components/ui/Container.astro";
+import FlowerMark from "@/components/ui/FlowerMark.astro";
+import Sparkle from "@/components/ui/Sparkle.astro";
+import { site } from "@/data/site";
+
+const columns = [
+  { title: "Explore", links: site.footer.explore },
+  { title: "Project", links: site.footer.project },
+  { title: "Built with", links: site.footer.builtWith },
+];
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t-2 border-ink bg-milk">
+  <Container class="py-14">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
+      <div>
+        <a href="/" class="inline-flex items-center gap-2.5 text-ink no-underline">
+          <FlowerMark class="size-9" />
+          <span class="font-display text-[1.7rem] leading-none font-black tracking-[-0.04em]">
+            {site.wordmark}<span class="text-blossom">.</span>
+          </span>
+        </a>
+        <p class="mt-4 max-w-xs text-[15px] leading-relaxed text-mulberry">
+          One config, many petals. A little CLI for keeping fonts and themes in sync across the apps
+          you love.
+        </p>
+        <p class="mt-5 flex items-center gap-2.5 font-mono text-[11px] text-mulberry">
+          <span class="border-2 border-ink bg-petal px-2 py-1 font-semibold tracking-[0.12em] text-ink uppercase">
+            MIT
+          </span>
+          Free &amp; open source · {site.version}
+        </p>
+      </div>
+
+      {
+        columns.map((column) => (
+          <nav aria-label={column.title}>
+            <h3 class="font-display text-lg font-bold text-ink">{column.title}</h3>
+            <ul class="mt-4 space-y-2.5">
+              {column.links.map((link) => {
+                const external = link.href.startsWith("http");
+                return (
+                  <li>
+                    <a
+                      href={link.href}
+                      target={external ? "_blank" : undefined}
+                      rel={external ? "noopener noreferrer" : undefined}
+                      class="text-[15px] font-semibold text-mulberry no-underline transition-colors hover:text-rose"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        ))
+      }
+    </div>
+
+    <div class="mt-12 flex items-center gap-3" aria-hidden="true">
+      <span class="h-px flex-1 bg-line"></span>
+      <Sparkle class="size-3.5 text-blossom" />
+      <FlowerMark class="size-5" />
+      <Sparkle class="size-3.5 text-honey" />
+      <FlowerMark class="size-5" />
+      <Sparkle class="size-3.5 text-blossom" />
+      <span class="h-px flex-1 bg-line"></span>
+    </div>
+
+    <div class="mt-6 flex flex-col items-center justify-between gap-2 text-center font-mono text-[11px] text-mulberry sm:flex-row sm:text-left">
+      <p>© {year} Bloom · MIT licensed</p>
+      <p>Grown with care, one petal at a time.</p>
+    </div>
+  </Container>
+</footer>

@@ -1,0 +1,110 @@
+---
+/**
+ * Hero terminal mockup: a hand-built recreation of bloom's `--help` screen.
+ * Copy matches the real CLI output (banner, usage, commands, options, examples).
+ */
+import { site } from "@/data/site";
+
+const banner = [
+  "██████╗ ██╗      ██████╗  ██████╗ ███╗   ███╗      ▟█▄█▙   ✧",
+  "██╔══██╗██║     ██╔═══██╗██╔═══██╗████╗ ████║   ▄▄ ▜███▛ ▄▄",
+  "██████╔╝██║     ██║   ██║██║   ██║██╔████╔██║  ▟███▙▝█▘▟███▙",
+  "██╔══██╗██║     ██║   ██║██║   ██║██║╚██╔╝██║  ▝▀██▀▘✦▝▀██▀▘",
+  "██████╔╝███████╗╚██████╔╝╚██████╔╝██║ ╚═╝ ██║    ▟███▀███▙",
+  "╚═════╝ ╚══════╝ ╚═════╝  ╚═════╝ ╚═╝     ╚═╝  ✧ ▝▀▀▘ ▝▀▀▘",
+].join("\n");
+
+const commands = [
+  { name: "bloom edit", description: "Open Bloom’s config in your editor" },
+  { name: "bloom peek", description: "Print the full config or selected values" },
+  { name: "bloom apply", description: "Apply your settings to all linked apps" },
+];
+
+const options = [
+  { flag: "--version", description: "Show version number", type: "[boolean]" },
+  { flag: "-h, --help", description: "Show help", type: "[boolean]" },
+];
+
+const examples = [
+  { command: "bloom edit -e nano", description: "Edit your config with Nano" },
+  { command: "bloom peek -p", description: "List petals and their mappings" },
+  { command: "bloom peek -q font.face", description: "Show your saved font" },
+  { command: 'bloom apply -f "JetBrains Mono"', description: "Apply and save a new font" },
+];
+---
+
+<div class="relative border-2 border-ink bg-night text-left text-night-text shadow-sticker-blossom">
+  <!-- window chrome -->
+  <div class="flex items-center justify-between gap-3 border-b-2 border-ink bg-petal px-4 py-2.5">
+    <span class="flex gap-1.5" aria-hidden="true">
+      <span class="size-3 border-2 border-ink bg-blossom"></span>
+      <span class="size-3 border-2 border-ink bg-butter"></span>
+      <span class="size-3 border-2 border-ink bg-sage"></span>
+    </span>
+    <span class="font-mono text-[11px] font-semibold tracking-wide text-ink">bloom — zsh</span>
+    <span class="hidden font-mono text-[10px] tracking-[0.14em] text-ink/60 uppercase sm:inline">
+      {site.version}
+    </span>
+  </div>
+
+  <div class="px-4 py-5 font-mono text-[11px] leading-[1.55] sm:px-7 sm:py-6 sm:text-xs md:text-[13px]">
+    <pre
+      class="overflow-hidden text-[8.5px] leading-[1.35] text-night-pink [text-shadow:0_0_18px_rgb(255_143_184/0.35)] sm:text-[11px] md:text-xs"
+      aria-hidden="true">{banner}</pre>
+
+    <div class="mt-5 space-y-3" aria-hidden="true">
+      <p><span class="text-sage">Usage</span>  bloom &lt;command&gt; [options]</p>
+
+      <div>
+        <p class="text-night-pink">Commands:</p>
+        <ul class="mt-1 space-y-0.5">
+          {
+            commands.map((command) => (
+              <li class="grid grid-cols-[11ch_1fr] gap-x-3 pl-1.5">
+                <span class="text-night-gold">{command.name}</span>
+                <span class="text-night-muted">{command.description}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-night-pink">Options:</p>
+        <ul class="mt-1 space-y-0.5">
+          {
+            options.map((option) => (
+              <li class="grid grid-cols-[13ch_1fr] gap-x-3 pl-1.5">
+                <span class="text-night-gold">{option.flag}</span>
+                <span class="flex flex-wrap justify-between gap-x-4 text-night-muted">
+                  <span>{option.description}</span>
+                  <span class="text-night-muted/70">{option.type}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-night-pink">Examples:</p>
+        <ul class="mt-1 space-y-0.5">
+          {
+            examples.map((example) => (
+              <li class="grid gap-x-4 sm:grid-cols-[32ch_1fr] sm:pl-1.5">
+                <span class="text-night-gold">{example.command}</span>
+                <span class="pl-4 text-night-muted sm:pl-0">{example.description}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <p class="flex items-center gap-2 pt-1.5">
+        <span class="inline-flex items-center border border-night-line bg-night-card px-2 py-0.5 text-[0.85em] leading-none text-night-pink">~</span>
+        <span class="text-sage">$</span>
+        <span class="inline-block h-[1.05em] w-[0.6em] translate-y-[0.1em] animate-blink bg-night-pink"></span>
+      </p>
+    </div>
+  </div>
+</div>

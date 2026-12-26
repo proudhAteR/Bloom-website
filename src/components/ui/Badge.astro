@@ -1,0 +1,28 @@
+---
+/**
+ * Cut-paper sticker badge. Sharp corners, hard border, mono uppercase label.
+ */
+interface Props {
+  tone?: "petal" | "butter" | "cream" | "night";
+  class?: string;
+}
+
+const { tone = "petal", class: className = "" } = Astro.props;
+
+const tones = {
+  petal: "border-ink bg-petal text-ink shadow-sticker-sm",
+  butter: "border-ink bg-butter text-ink shadow-sticker-sm",
+  cream: "border-ink bg-cream text-ink shadow-sticker-sm",
+  night: "border-night-pink/70 bg-night-card text-night-gold",
+};
+---
+
+<span
+  class:list={[
+    "inline-flex items-center gap-2 border-2 px-3 py-1.5 font-mono text-[11px] leading-none font-semibold tracking-[0.14em] uppercase",
+    tones[tone],
+    className,
+  ]}
+>
+  <slot />
+</span>

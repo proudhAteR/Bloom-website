@@ -1,0 +1,92 @@
+---
+import Button from "@/components/ui/Button.astro";
+import Container from "@/components/ui/Container.astro";
+import MiniCode from "@/components/ui/MiniCode.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import Sparkle from "@/components/ui/Sparkle.astro";
+import { formatFootnote, formats, type FormatTone } from "@/data/formats";
+
+const headerTones: Record<FormatTone, string> = {
+  butter: "bg-butter",
+  sage: "bg-sage",
+  lilac: "bg-lilac",
+  petal: "bg-petal",
+};
+---
+
+<section id="formats" class="relative border-y-2 border-ink/10 bg-petal-soft py-20 sm:py-28">
+  <Container>
+    <SectionHeading
+      eyebrow="Supported formats"
+      align="center"
+      lead="No adapters to write. Point a petal at a JSON, Ghostty, or TOML file and Bloom handles the rest."
+    >
+      Speaks your app's <em class="font-soft text-rose italic">language</em>.
+    </SectionHeading>
+
+    <div class="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+      {
+        formats.map((format) => (
+          <article
+            class:list={[
+              "flex min-w-0 flex-col border-2 border-ink bg-cream shadow-sticker transition-all duration-200 hover:-translate-y-1 hover:shadow-[7px_7px_0_0_var(--color-ink)]",
+              format.wide && "md:col-span-3",
+            ]}
+          >
+            <div
+              class:list={[
+                "flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink px-5 py-4",
+                headerTones[format.tone],
+              ]}
+            >
+              <h3 class="text-[1.75rem] leading-none font-black tracking-[-0.03em] text-ink">
+                {format.name}
+              </h3>
+              <div class="flex flex-wrap justify-end gap-1.5">
+                {format.extensions.map((ext) => (
+                  <span class="border border-ink/40 bg-cream/70 px-2 py-1 font-mono text-[10px] font-semibold tracking-wide text-ink">
+                    {ext}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div
+              class:list={[
+                "flex flex-1 flex-col p-5 sm:p-6",
+                format.wide && "gap-6 md:grid md:grid-cols-[1.1fr_0.9fr] md:items-center md:gap-8",
+              ]}
+            >
+              <div>
+                <p
+                  class:list={[
+                    "leading-relaxed text-mulberry",
+                    format.wide ? "text-base sm:text-[17px]" : "text-[15px] md:min-h-[4.575rem]",
+                  ]}
+                >
+                  {format.blurb}
+                </p>
+                {format.href && (
+                  <div class="pt-6">
+                    <Button href={format.href} external icon="arrow-right">
+                      {format.linkLabel ?? "Learn more"}
+                    </Button>
+                  </div>
+                )}
+              </div>
+
+              <div class:list={[!format.wide && "pt-5"]}>
+                <MiniCode code={format.example} label={format.exampleLabel} />
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="mx-auto mt-8 flex max-w-2xl flex-col items-center justify-center gap-2 text-center font-mono text-[11px] leading-relaxed text-mulberry sm:flex-row sm:items-start sm:text-xs">
+      <Sparkle class="size-3.5 shrink-0 text-blossom sm:mt-0.5" />
+      <span>{formatFootnote}</span>
+    </p>
+  </Container>
+</section>

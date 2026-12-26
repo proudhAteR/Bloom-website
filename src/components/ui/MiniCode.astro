@@ -1,0 +1,30 @@
+---
+/**
+ * Small, non-interactive code card used inside feature and format cards.
+ */
+interface Props {
+  code: string;
+  label?: string;
+  class?: string;
+}
+
+const { code, label, class: className = "" } = Astro.props;
+---
+
+<div class:list={["border-2 border-ink bg-night text-night-text", className]}>
+  {
+    label && (
+      <div class="flex items-center gap-2.5 border-b border-night-line px-3.5 py-2">
+        <span class="flex shrink-0 gap-1" aria-hidden="true">
+          <span class="size-2 bg-blossom" />
+          <span class="size-2 bg-butter" />
+          <span class="size-2 bg-sage" />
+        </span>
+        <span class="truncate font-mono text-[10px] tracking-[0.04em] text-night-muted">
+          {label}
+        </span>
+      </div>
+    )
+  }
+  <pre class="p-3 font-mono text-[11px] leading-relaxed text-night-gold whitespace-pre-wrap break-words"><code>{code}</code></pre>
+</div>

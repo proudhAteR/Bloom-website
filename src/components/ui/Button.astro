@@ -1,0 +1,71 @@
+---
+/**
+ * Sharp, sticker-shadowed link/button.
+ * Renders an <a> when `href` is passed, otherwise a <button>.
+ */
+import Icon from "./Icon.astro";
+
+interface Props {
+  href?: string;
+  variant?: "primary" | "secondary" | "gold" | "outline-light" | "ghost";
+  size?: "sm" | "md" | "lg";
+  class?: string;
+  /** Trailing icon name from Icon.astro */
+  icon?: string;
+  /** Leading icon name from Icon.astro */
+  iconLeft?: string;
+  external?: boolean;
+  type?: "button" | "submit";
+}
+
+const {
+  href,
+  variant = "primary",
+  size = "md",
+  class: className,
+  icon,
+  iconLeft,
+  external = false,
+  type = "button",
+} = Astro.props;
+
+const base =
+  "group inline-flex items-center justify-center gap-2 border-2 font-sans leading-none font-extrabold no-underline transition-all duration-150 ease-out disabled:opacity-50";
+
+const sizes = {
+  sm: "px-3.5 py-2 text-[13px]",
+  md: "px-5 py-3 text-[15px]",
+  lg: "px-6 py-3.5 text-base",
+};
+
+const variants = {
+  primary:
+    "border-ink bg-rose text-white shadow-sticker hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-rose-deep hover:shadow-[6px_6px_0_0_var(--color-ink)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[2px_2px_0_0_var(--color-ink)]",
+  secondary:
+    "border-ink bg-cream text-ink shadow-sticker hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-butter-soft hover:shadow-[6px_6px_0_0_var(--color-ink)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[2px_2px_0_0_var(--color-ink)]",
+  gold: "border-ink bg-butter text-ink shadow-[4px_4px_0_0_var(--color-night-pink)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-night-gold hover:shadow-[6px_6px_0_0_var(--color-night-pink)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[2px_2px_0_0_var(--color-night-pink)]",
+  "outline-light":
+    "border-night-pink bg-transparent text-night-text shadow-[4px_4px_0_0_var(--color-night-pink)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-night-card hover:text-night-pink hover:shadow-[6px_6px_0_0_var(--color-night-pink)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[2px_2px_0_0_var(--color-night-pink)]",
+  ghost: "border-transparent bg-transparent text-ink hover:bg-petal",
+};
+
+const classes = [base, sizes[size], variants[variant], className].filter(Boolean).join(" ");
+const Tag = href ? "a" : "button";
+const linkAttrs = href
+  ? { href, ...(external ? { target: "_blank", rel: "noopener noreferrer" } : {}) }
+  : { type };
+---
+
+<Tag class={classes} {...linkAttrs}>
+  {iconLeft && <Icon name={iconLeft} class="size-4 shrink-0" strokeWidth={2.4} />}
+  <span><slot /></span>
+  {
+    icon && (
+      <Icon
+        name={icon}
+        class="size-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
+        strokeWidth={2.4}
+      />
+    )
+  }
+</Tag>

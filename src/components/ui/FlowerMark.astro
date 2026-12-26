@@ -1,0 +1,45 @@
+---
+/**
+ * The Bloom mark: a five-petal blossom with plump, round petals.
+ * Uses the theme tokens, so it recolors together with the site.
+ */
+interface Props {
+  class?: string;
+  title?: string;
+}
+
+const { class: className = "size-8", title } = Astro.props;
+const rotations = [0, 72, 144, 216, 288];
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 64 64"
+  class={className}
+  role={title ? "img" : undefined}
+  aria-hidden={title ? undefined : "true"}
+>
+  {title && <title>{title}</title>}
+  {
+    rotations.map((angle) => (
+      <ellipse
+        cx="32"
+        cy="15"
+        rx="10.5"
+        ry="12"
+        transform={`rotate(${angle} 32 32)`}
+        fill="var(--color-blossom)"
+        stroke="var(--color-ink)"
+        stroke-width="2.5"
+      />
+    ))
+  }
+  <circle
+    cx="32"
+    cy="32"
+    r="8"
+    fill="var(--color-butter)"
+    stroke="var(--color-ink)"
+    stroke-width="2.5"
+  />
+</svg>

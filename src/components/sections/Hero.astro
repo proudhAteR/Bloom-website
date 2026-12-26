@@ -1,0 +1,78 @@
+---
+import TerminalPreview from "@/components/sections/TerminalPreview.astro";
+import Badge from "@/components/ui/Badge.astro";
+import Button from "@/components/ui/Button.astro";
+import Container from "@/components/ui/Container.astro";
+import Petals from "@/components/ui/Petals.astro";
+import Sparkle from "@/components/ui/Sparkle.astro";
+import StarField from "@/components/ui/StarField.astro";
+import { site } from "@/data/site";
+---
+
+<section class="relative overflow-hidden" aria-labelledby="hero-title">
+  <div
+    class="bg-dots pointer-events-none absolute inset-0 opacity-60 mask-[radial-gradient(ellipse_75%_65%_at_50%_35%,black,transparent)]"
+    aria-hidden="true"
+  >
+  </div>
+  <StarField variant="hero" />
+  <Petals />
+
+  <Container class="relative pt-12 pb-12 sm:pt-24 sm:pb-20">
+    <div class="mx-auto max-w-4xl text-center">
+      <div class="animate-rise">
+        <a
+          href={site.links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block no-underline transition-transform duration-150 hover:-translate-y-0.5"
+        >
+          <Badge>
+            <Sparkle class="size-3.5 text-blossom" />
+            100% open source · MIT licensed
+          </Badge>
+        </a>
+      </div>
+
+      <h1
+        id="hero-title"
+        class="animate-rise mt-7 font-display text-[clamp(3.1rem,8.8vw,6.6rem)] leading-[0.93] font-black tracking-[-0.04em] text-balance text-ink"
+        style="animation-delay: 80ms"
+      >
+        One config,<br />
+        many <em class="font-soft text-rose italic">petals</em>.
+      </h1>
+
+      <p
+        class="animate-rise mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-pretty text-mulberry sm:text-xl"
+        style="animation-delay: 160ms"
+      >
+        Bloom is a tiny CLI that keeps your fonts and themes in sync across every app you love.
+        Change a setting once, and let every petal follow.
+      </p>
+
+      <div
+        class="animate-rise mt-9 flex flex-wrap items-center justify-center gap-4"
+        style="animation-delay: 240ms"
+      >
+        <Button href="#quickstart" size="lg" icon="arrow-down">Get started</Button>
+        <Button
+          href={site.links.github}
+          external
+          variant="secondary"
+          size="lg"
+          iconLeft="github"
+        >
+          Star on GitHub
+        </Button>
+      </div>
+
+      <div
+        class="animate-rise relative mx-auto mt-14 max-w-3xl sm:mt-16"
+        style="animation-delay: 320ms"
+      >
+        <TerminalPreview />
+      </div>
+    </div>
+  </Container>
+</section>

@@ -1,0 +1,22 @@
+---
+/**
+ * Four-point paper sparkle. Color it with any text-* utility.
+ */
+interface Props {
+  class?: string;
+  style?: string;
+}
+
+const { class: className = "size-4", style } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  class={className}
+  fill="currentColor"
+  style={style}
+  aria-hidden="true"
+>
+  <path d="M12 0C13.2 7.5 16.5 10.8 24 12C16.5 13.2 13.2 16.5 12 24C10.8 16.5 7.5 13.2 0 12C7.5 10.8 10.8 7.5 12 0Z" />
+</svg>

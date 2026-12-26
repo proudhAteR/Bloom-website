@@ -1,0 +1,208 @@
+/* ------------------------------------------------------------------
+   Bloom — global styles
+   Design tokens live in @theme. Recolor the whole site from here.
+   Corners are intentionally sharp: radius tokens are pinned to 0.
+------------------------------------------------------------------ */
+
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/fraunces/full-italic.css";
+@import "@fontsource-variable/nunito";
+@import "@fontsource-variable/lilex";
+@import "@fontsource-variable/lilex/wght-italic.css";
+@import "@fontsource/caveat/latin-600.css";
+
+@import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-display: "Fraunces Variable", ui-serif, Georgia, Cambria, serif;
+  --font-sans: "Nunito Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Lilex Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-hand: "Caveat", "Bradley Hand", cursive;
+
+  /* "Sakura Milk" — light garden */
+  --color-milk: #fff7f3;
+  --color-cream: #fffdfb;
+  --color-petal: #ffe6ee;
+  --color-petal-soft: #fff0f5;
+  --color-petal-deep: #ffc9db;
+
+  --color-blossom: #f26493;
+  --color-rose: #cc3a6e;
+  --color-rose-deep: #a92a58;
+
+  --color-ink: #3b2533;
+  --color-mulberry: #6f5466;
+
+  --color-butter: #ffd36e;
+  --color-butter-soft: #fff3d6;
+  --color-honey: #e9a23b;
+  --color-sage: #8fc7a4;
+  --color-sage-soft: #e3f3e8;
+  --color-lilac: #c9b6f2;
+  --color-lilac-soft: #f1ebfc;
+  --color-line: #f4dce5;
+
+  /* Starry night band */
+  --color-night: #24182a;
+  --color-night-card: #33243a;
+  --color-night-line: #4b3653;
+  --color-night-pink: #ff8fb8;
+  --color-night-gold: #ffe08a;
+  --color-night-text: #fff1f6;
+  --color-night-muted: #cdb2c2;
+
+  /* Sharp corners everywhere */
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+
+  /* Hard "sticker" shadows */
+  --shadow-sticker-sm: 3px 3px 0 0 var(--color-ink);
+  --shadow-sticker: 4px 4px 0 0 var(--color-ink);
+  --shadow-sticker-lg: 8px 8px 0 0 var(--color-ink);
+  --shadow-sticker-blossom: 8px 8px 0 0 var(--color-blossom);
+  --shadow-sticker-pink: 5px 5px 0 0 var(--color-petal-deep);
+  --shadow-sticker-rose: 4px 4px 0 0 var(--color-rose);
+
+  /* Motion */
+  --animate-twinkle: twinkle 3.2s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-spin-slow: spin 40s linear infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-blink: blink 1.1s steps(1) infinite;
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0.25;
+      transform: scale(0.75) rotate(0deg);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.1) rotate(12deg);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(var(--float-rotate, 0deg));
+    }
+    50% {
+      transform: translateY(-12px) rotate(calc(var(--float-rotate, 0deg) + 3deg));
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Soft, slightly wonky Fraunces axis */
+@utility font-soft {
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+}
+
+/* Subtle dotted paper patterns */
+@utility bg-dots {
+  background-image: radial-gradient(var(--color-petal-deep) 1.3px, transparent 1.3px);
+  background-size: 22px 22px;
+}
+
+@utility bg-dots-night {
+  background-image: radial-gradient(rgb(255 143 184 / 0.22) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-milk);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: var(--color-blossom);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-rose);
+    outline-offset: 3px;
+  }
+
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
