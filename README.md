@@ -1,43 +1,13 @@
-# Astro Starter Kit: Minimal
+# Bloom website
 
-```sh
-bun create astro@latest -- --template minimal
-```
+## Shared documentation
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Edit Markdown in the [Bloom CLI repository](https://github.com/proudhAteR/bloom/tree/main/docs). The website owns the layout and navigation. Astro reads the Markdown directly from `../bloom/docs/` when the two projects are siblings. To use a different checkout, set `BLOOM_DOCS_DIR` to its docs directory.
 
-## 🚀 Project Structure
+Keep pages in the same directory as `index.md`. Use lowercase, hyphenated filenames and relative links such as `[Backups](./how-apply-works.md#backups)`. These work on GitHub and become site links during rendering. Copy the frontmatter from an existing page and adjust `title`, `description`, `group` and `order`. Set `draft: true` to hide a page.
 
-Inside of your Astro project, you'll see the following folders and files:
+Without a sibling checkout, Astro uses the GitHub Contents API over HTTPS to list `docs/` on Bloom’s `main` branch and download the Markdown into `.astro/bloom-docs/`. This generated directory is ignored by Git. Run `BLOOM_DOCS_DIR=github bun run build` to force the GitHub path even with a local checkout. No Git clone, SDK or browser requests are needed. A failed request stops the build. Publish changes to Bloom first, then rebuild the website to update the static pages. A push to Bloom alone does not trigger a website deployment.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Local development
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Run `bun install`, then `bun run astro dev --background`. Open `http://localhost:4321/docs/`. Use `bun run astro dev stop` to stop the server and `bun run build` to generate the static site in `dist/`.

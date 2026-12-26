@@ -20,15 +20,14 @@ export const site = {
     readme: `${repo}#readme`,
     issues: `${repo}/issues`,
     license: `${repo}/blob/main/LICENSE`,
-    // TODO: swap to "/docs" once the markdown docs pages are generated.
-    docs: `${repo}#readme`,
+    docs: "/docs/",
   },
 
   nav: [
-    { label: "Features", href: "#features" },
-    { label: "Formats", href: "#formats" },
-    { label: "Quick start", href: "#quickstart" },
-    { label: "Open source", href: "#open-source" },
+    { label: "Features", href: "/#features" },
+    { label: "Formats", href: "/#formats" },
+    { label: "Quick start", href: "/#quickstart" },
+    { label: "Open source", href: "/#open-source" },
   ],
 
   install: [
@@ -47,10 +46,10 @@ export const site = {
 
   footer: {
     explore: [
-      { label: "Features", href: "#features" },
-      { label: "Formats", href: "#formats" },
-      { label: "Quick start", href: "#quickstart" },
-      { label: "Docs", href: `${repo}#readme` },
+      { label: "Features", href: "/#features" },
+      { label: "Formats", href: "/#formats" },
+      { label: "Quick start", href: "/#quickstart" },
+      { label: "Docs", href: "/docs/" },
     ],
     project: [
       { label: "GitHub", href: repo },

@@ -193,6 +193,366 @@
   }
 }
 
+/* Long-form documentation typography — every Markdown page gets this automatically. */
+@layer components {
+  .docs-prose {
+    color: var(--color-mulberry);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+
+  .docs-prose > :first-child {
+    margin-top: 0;
+  }
+
+  .docs-prose > :last-child {
+    margin-bottom: 0;
+  }
+
+  .docs-prose p,
+  .docs-prose ul,
+  .docs-prose ol,
+  .docs-prose table,
+  .docs-prose blockquote {
+    margin-block: 1.15rem;
+  }
+
+  .docs-prose p {
+    text-wrap: pretty;
+  }
+
+  .docs-prose h2,
+  .docs-prose h3,
+  .docs-prose h4 {
+    position: relative;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+    scroll-margin-top: 6rem;
+  }
+
+  .docs-prose .heading-anchor {
+    margin-left: 0.4rem;
+    color: var(--color-blossom);
+    font-family: var(--font-mono);
+    font-size: 0.65em;
+    font-weight: 600;
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+
+  .docs-prose h2:hover .heading-anchor,
+  .docs-prose h3:hover .heading-anchor,
+  .docs-prose h2:focus-within .heading-anchor,
+  .docs-prose h3:focus-within .heading-anchor {
+    opacity: 1;
+  }
+
+  .docs-prose h2 {
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 2px dashed var(--color-petal-deep);
+    font-size: clamp(1.75rem, 3.2vw, 2.1rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .docs-prose h3 {
+    margin-top: 2.25rem;
+    margin-bottom: 0.7rem;
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .docs-prose h4 {
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .docs-prose a {
+    color: var(--color-rose);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--color-petal-deep);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    transition:
+      color 150ms ease,
+      text-decoration-color 150ms ease;
+  }
+
+  .docs-prose a:hover {
+    color: var(--color-rose-deep);
+    text-decoration-color: var(--color-rose);
+  }
+
+  .docs-prose strong {
+    color: var(--color-ink);
+    font-weight: 800;
+  }
+
+  .docs-prose ul,
+  .docs-prose ol {
+    padding-left: 1.45rem;
+  }
+
+  .docs-prose ul {
+    list-style: disc;
+  }
+
+  .docs-prose ol {
+    list-style: decimal;
+  }
+
+  .docs-prose li {
+    margin-top: 0.4rem;
+    padding-left: 0.2rem;
+  }
+
+  .docs-prose li::marker {
+    color: var(--color-rose);
+    font-weight: 800;
+  }
+
+  .docs-prose li > ul,
+  .docs-prose li > ol {
+    margin-block: 0.35rem;
+  }
+
+  .docs-prose li > p {
+    margin-block: 0.35rem;
+  }
+
+  .docs-prose :not(pre) > code {
+    border: 1px solid var(--color-line);
+    background-color: var(--color-petal-soft);
+    color: var(--color-rose-deep);
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    font-weight: 500;
+    padding: 0.12em 0.38em;
+    white-space: break-spaces;
+    overflow-wrap: anywhere;
+  }
+
+  .docs-prose a code {
+    color: inherit;
+  }
+
+  .docs-prose pre {
+    margin-block: 1.4rem;
+    padding: 1.1rem 1.25rem;
+    overflow-x: auto;
+    border: 2px solid var(--color-ink);
+    background-color: var(--color-night) !important;
+    box-shadow: 4px 4px 0 0 var(--color-ink);
+    color: var(--color-night-text);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    tab-size: 2;
+  }
+
+  .docs-prose pre code {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    padding: 0;
+  }
+
+  .docs-prose blockquote {
+    border-left: 4px solid var(--color-blossom);
+    background-color: var(--color-petal-soft);
+    padding: 1rem 1.3rem;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+    font-size: 1.15rem;
+    font-style: italic;
+    line-height: 1.55;
+  }
+
+  .docs-prose blockquote p {
+    margin-block: 0.35rem;
+  }
+
+  .docs-prose blockquote p:first-child {
+    margin-top: 0;
+  }
+
+  .docs-prose blockquote p:last-child {
+    margin-bottom: 0;
+  }
+
+  .docs-prose blockquote a {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-style: normal;
+  }
+
+  .docs-prose hr {
+    margin-block: 2.5rem;
+    border: 0;
+    border-top: 2px dashed var(--color-line);
+  }
+
+  .docs-prose img {
+    max-width: 100%;
+    height: auto;
+    border: 2px solid var(--color-ink);
+    box-shadow: 4px 4px 0 0 var(--color-ink);
+  }
+
+  .table-scroll {
+    margin-block: 1.15rem;
+    overflow-x: auto;
+  }
+
+  .docs-prose table {
+    width: 100%;
+    min-width: 34rem;
+    margin-block: 0;
+    border-collapse: collapse;
+    border: 2px solid var(--color-ink);
+    background-color: var(--color-cream);
+    box-shadow: 4px 4px 0 0 var(--color-ink);
+    font-size: 0.925rem;
+    line-height: 1.55;
+  }
+
+  .docs-prose thead {
+    background-color: var(--color-butter-soft);
+  }
+
+  .docs-prose th {
+    padding: 0.7rem 0.9rem;
+    border-bottom: 2px solid var(--color-ink);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-align: left;
+    text-transform: uppercase;
+    vertical-align: bottom;
+  }
+
+  .docs-prose td {
+    padding: 0.65rem 0.9rem;
+    border-top: 1px solid var(--color-line);
+    vertical-align: top;
+  }
+
+  .docs-prose th:first-child,
+  .docs-prose td code {
+    white-space: nowrap;
+  }
+
+  .docs-prose tbody tr:first-child td {
+    border-top: 0;
+  }
+
+  /* Injected by DocsLayout around every code fence: header bar + copy button. */
+  .code-frame {
+    margin-block: 1.4rem;
+    border: 2px solid var(--color-ink);
+    background-color: var(--color-night);
+    box-shadow: 4px 4px 0 0 var(--color-ink);
+  }
+
+  .code-frame-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.45rem 0.65rem 0.45rem 0.85rem;
+    border-bottom: 1px solid var(--color-night-line);
+    color: var(--color-night-muted);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .code-frame-dots {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: 0.25rem;
+  }
+
+  .code-frame-dots i {
+    display: block;
+    width: 0.5rem;
+    height: 0.5rem;
+  }
+
+  .code-frame-dots i:nth-child(1) {
+    background-color: var(--color-blossom);
+  }
+
+  .code-frame-dots i:nth-child(2) {
+    background-color: var(--color-butter);
+  }
+
+  .code-frame-dots i:nth-child(3) {
+    background-color: var(--color-sage);
+  }
+
+  .code-frame-lang {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .code-frame-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.5rem;
+    border: 1px solid var(--color-night-line);
+    background: transparent;
+    color: var(--color-night-text);
+    font: inherit;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      color 150ms ease,
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .code-frame-copy:hover {
+    border-color: var(--color-night-pink);
+    background-color: var(--color-night-card);
+    color: var(--color-night-pink);
+  }
+
+  .code-frame-copy svg {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  .code-frame pre {
+    margin: 0 !important;
+    padding-top: 0.95rem;
+    padding-bottom: 0.95rem;
+    border: 0 !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

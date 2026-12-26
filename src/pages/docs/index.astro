@@ -1,0 +1,15 @@
+---
+import { render } from "astro:content";
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import { getDocs } from "@/lib/docs";
+
+const docs = await getDocs();
+const entry = docs.find((doc) => doc.id === "index");
+if (!entry) throw new Error("Bloom docs must include a published index.md.");
+
+const { Content, headings } = await render(entry);
+---
+
+<DocsLayout entry={entry} docs={docs} headings={headings}>
+  <Content />
+</DocsLayout>

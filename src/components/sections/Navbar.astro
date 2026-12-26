@@ -4,6 +4,8 @@ import Container from "@/components/ui/Container.astro";
 import FlowerMark from "@/components/ui/FlowerMark.astro";
 import Icon from "@/components/ui/Icon.astro";
 import { site } from "@/data/site";
+
+const isDocs = Astro.url.pathname.startsWith("/docs");
 ---
 
 <header class="sticky top-0 z-50 border-b-2 border-ink/10 bg-milk/90 backdrop-blur-md">
@@ -28,9 +30,13 @@ import { site } from "@/data/site";
       }
       <a
         href={site.links.docs}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-sm font-bold text-ink/80 no-underline transition-colors hover:text-rose"
+        aria-current={isDocs ? "page" : undefined}
+        class:list={[
+          "text-sm font-bold no-underline transition-colors hover:text-rose",
+          isDocs
+            ? "text-rose underline decoration-blossom decoration-2 underline-offset-[6px]"
+            : "text-ink/80",
+        ]}
       >
         Docs
       </a>
@@ -82,11 +88,13 @@ import { site } from "@/data/site";
           }
           <a
             href={site.links.docs}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-3 py-2.5 text-sm font-bold text-ink no-underline hover:bg-petal"
+            aria-current={isDocs ? "page" : undefined}
+            class:list={[
+              "px-3 py-2.5 text-sm font-bold no-underline hover:bg-petal",
+              isDocs ? "bg-petal text-rose" : "text-ink",
+            ]}
           >
-            Docs ↗
+            Docs
           </a>
         </nav>
       </details>

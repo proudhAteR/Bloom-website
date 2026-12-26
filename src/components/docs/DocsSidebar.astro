@@ -1,0 +1,83 @@
+---
+/**
+ * Documentation table of contents, grouped by the `group` frontmatter field.
+ * `embedded` drops the outer sticker card so it can sit inside mobile details.
+ */
+import FlowerMark from "@/components/ui/FlowerMark.astro";
+import Sparkle from "@/components/ui/Sparkle.astro";
+import { site } from "@/data/site";
+import { docHref, type DocGroup } from "@/lib/docs";
+
+interface Props {
+  groups: DocGroup[];
+  currentId?: string;
+  embedded?: boolean;
+}
+
+const { groups, currentId, embedded = false } = Astro.props;
+---
+
+<nav aria-label="Documentation" class:list={[!embedded && "border-2 border-ink bg-cream shadow-sticker-sm"]}>
+  {
+    !embedded && (
+      <div class="flex items-center justify-between gap-2 border-b-2 border-ink bg-butter-soft px-4 py-3">
+        <a
+          href="/docs/"
+          class="inline-flex items-center gap-2 font-display text-[1.45rem] leading-none font-black tracking-[-0.03em] text-ink no-underline"
+        >
+          <FlowerMark class="size-6" />
+          Docs
+        </a>
+        <Sparkle class="size-3.5 text-blossom" />
+      </div>
+    )
+  }
+
+  <div class:list={[!embedded && "p-3"]}>
+    {
+      groups.map((group) => (
+        <div class="pb-1 last:pb-0">
+          <p class="px-3 pt-3 pb-1.5 font-mono text-[10px] font-semibold tracking-[0.16em] text-mulberry uppercase">
+            {group.name}
+          </p>
+          <ul class="space-y-0.5">
+            {group.items.map((item) => {
+              const active = item.id === currentId;
+              return (
+                <li>
+                  <a
+                    href={docHref(item.id)}
+                    aria-current={active ? "page" : undefined}
+                    class:list={[
+                      "block border-l-4 px-3 py-2 text-sm font-bold no-underline transition-colors",
+                      active
+                        ? "border-rose bg-petal text-ink"
+                        : "border-transparent text-mulberry hover:border-petal-deep hover:bg-petal-soft hover:text-rose",
+                    ]}
+                  >
+                    {item.data.title}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+
+  {
+    !embedded && (
+      <div class="border-t-2 border-ink bg-petal-soft px-4 py-3">
+        <p class="text-[12px] leading-relaxed text-mulberry">
+          Spot something confusing? <a
+            href={site.links.issues}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-bold text-rose underline decoration-petal-deep decoration-2 underline-offset-2 hover:text-rose-deep"
+          >Tell us</a> on GitHub.
+        </p>
+      </div>
+    )
+  }
+</nav>
