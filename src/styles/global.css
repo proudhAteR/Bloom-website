@@ -193,6 +193,20 @@
   }
 }
 
+@layer components {
+  .landing-section {
+    padding-block: clamp(3rem, 6vw, 5rem);
+    scroll-margin-top: 4rem;
+  }
+
+  .landing-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.25rem, 2vw, 1.75rem);
+    margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+}
+
 /* Long-form documentation typography — every Markdown page gets this automatically. */
 @layer components {
   .docs-prose {

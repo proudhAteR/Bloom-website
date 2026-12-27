@@ -59,10 +59,9 @@ export const features: Feature[] = [
     code: {
       label: "A petal's mapping",
       content: `{
-  "from":
-    "presets.\${theme.palette}.starship",
-  "to": "palette"
-}`,
+  "from": "theme.presets.palettes.\${theme.palette}.ghostty",
+  "to": "theme"
+}`
     },
   },
   {

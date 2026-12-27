@@ -54,7 +54,7 @@ font-size = 13`,
         extensions: ["your idea here"],
         tone: "petal",
         wide: true,
-        blurb: "Bloom only speaks a handful of formats so far. I'm looking for people to help me extend the app — new formats, new editors, and fresh ideas are all welcome.",
+        blurb: "Bloom only speaks a handful of languages so far. I'm looking for people to help me extend the app. New formats, new editors, and fresh ideas are all welcome :3",
         exampleLabel: "bring an app you love",
         example: `# got a format in mind?
 # open an issue or a PR — every petal helps`,
@@ -62,6 +62,3 @@ font-size = 13`,
         linkLabel: "Contribute on GitHub",
     },
 ];
-
-export const formatFootnote =
-    "No format set? Bloom guesses from the file extension. Extensionless files default to JSON.";

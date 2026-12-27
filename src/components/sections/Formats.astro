@@ -3,8 +3,7 @@ import Button from "@/components/ui/Button.astro";
 import Container from "@/components/ui/Container.astro";
 import MiniCode from "@/components/ui/MiniCode.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
-import Sparkle from "@/components/ui/Sparkle.astro";
-import { formatFootnote, formats, type FormatTone } from "@/data/formats";
+import { formats, type FormatTone } from "@/data/formats";
 
 const headerTones: Record<FormatTone, string> = {
   butter: "bg-butter",
@@ -14,7 +13,7 @@ const headerTones: Record<FormatTone, string> = {
 };
 ---
 
-<section id="formats" class="relative border-y-2 border-ink/10 bg-petal-soft py-20 sm:py-28">
+<section id="formats" class="relative border-y-2 border-ink/10 bg-petal-soft landing-section">
   <Container>
     <SectionHeading
       eyebrow="Supported formats"
@@ -24,13 +23,13 @@ const headerTones: Record<FormatTone, string> = {
       Speaks your app's <em class="font-soft text-rose italic">language</em>.
     </SectionHeading>
 
-    <div class="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+    <div class="landing-grid lg:grid-cols-3">
       {
         formats.map((format) => (
           <article
             class:list={[
-              "flex min-w-0 flex-col border-2 border-ink bg-cream shadow-sticker transition-all duration-200 hover:-translate-y-1 hover:shadow-[7px_7px_0_0_var(--color-ink)]",
-              format.wide && "md:col-span-3",
+              "flex min-w-0 flex-col border-2 border-ink bg-cream shadow-sticker",
+              format.wide && "lg:col-span-3",
             ]}
           >
             <div
@@ -54,14 +53,16 @@ const headerTones: Record<FormatTone, string> = {
             <div
               class:list={[
                 "flex flex-1 flex-col p-5 sm:p-6",
-                format.wide && "gap-6 md:grid md:grid-cols-[1.1fr_0.9fr] md:items-center md:gap-8",
+                format.wide
+                  ? "gap-6 md:grid md:grid-cols-[1.1fr_0.9fr] md:items-center md:gap-8"
+                  : "sm:max-lg:grid sm:max-lg:grid-cols-2 sm:max-lg:items-center sm:max-lg:gap-6",
               ]}
             >
               <div>
                 <p
                   class:list={[
                     "leading-relaxed text-mulberry",
-                    format.wide ? "text-base sm:text-[17px]" : "text-[15px] md:min-h-[4.575rem]",
+                    format.wide ? "text-base sm:text-[17px]" : "text-[15px]",
                   ]}
                 >
                   {format.blurb}
@@ -75,7 +76,7 @@ const headerTones: Record<FormatTone, string> = {
                 )}
               </div>
 
-              <div class:list={[!format.wide && "pt-5"]}>
+              <div class:list={[!format.wide && "mt-auto pt-5 sm:max-lg:m-0 sm:max-lg:pt-0"]}>
                 <MiniCode code={format.example} label={format.exampleLabel} />
               </div>
             </div>
@@ -83,10 +84,5 @@ const headerTones: Record<FormatTone, string> = {
         ))
       }
     </div>
-
-    <p class="mx-auto mt-8 flex max-w-2xl flex-col items-center justify-center gap-2 text-center font-mono text-[11px] leading-relaxed text-mulberry sm:flex-row sm:items-start sm:text-xs">
-      <Sparkle class="size-3.5 shrink-0 text-blossom sm:mt-0.5" />
-      <span>{formatFootnote}</span>
-    </p>
   </Container>
 </section>
