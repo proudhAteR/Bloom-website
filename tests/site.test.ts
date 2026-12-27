@@ -1,0 +1,50 @@
+import { expect, test } from "bun:test";
+import { quickSteps } from "../src/data/quickstart";
+
+test("quick start keeps the read and write commands separate", () => {
+  const steps = quickSteps("install");
+  expect(steps.map((step) => step.code)).toEqual([
+    "install",
+    "bloom edit",
+    "bloom peek -q 'font.face'",
+  ]);
+  expect(steps.at(-1)?.apply).toBe("bloom apply");
+});
+
+test("built pages have unique IDs and working internal links", async () => {
+  const origin = "https://bloom.proudhater.win";
+  const pages = new Map<string, Set<string>>();
+  const links: { from: string; url: URL }[] = [];
+
+  for await (const file of new Bun.Glob("**/index.html").scan("dist")) {
+    const from = "/" + file.slice(0, -"index.html".length);
+    const ids = new Set<string>();
+    pages.set(from, ids);
+    const html = await Bun.file(`dist/${file}`).text();
+    new HTMLRewriter()
+      .on("[id]", {
+        element(node) {
+          const id = node.getAttribute("id")!;
+          expect(ids.has(id), `Duplicate #${id} on ${from}`).toBe(false);
+          ids.add(id);
+        },
+      })
+      .on("a[href]", {
+        element(node) {
+          const url = new URL(node.getAttribute("href")!, origin + from);
+          if (url.origin === origin) links.push({ from, url });
+        },
+      })
+      .transform(html);
+  }
+
+  expect(pages.has("/")).toBe(true);
+  expect(pages.has("/docs/")).toBe(true);
+  expect(links.length).toBeGreaterThan(0);
+  for (const { from, url } of links) {
+    const ids = pages.get(url.pathname);
+    const message = `Broken link from ${from} to ${url.pathname}${url.hash}`;
+    expect(ids, message).toBeDefined();
+    if (url.hash) expect(ids?.has(decodeURIComponent(url.hash.slice(1))), message).toBe(true);
+  }
+});

@@ -24,19 +24,19 @@ export const formats: FormatCard[] = [
         name: "JSON",
         extensions: [".json", ".jsonc"],
         tone: "butter",
-        blurb: "With comments too. Perfect for editors, terminals, and anything JSON-shaped.",
-        exampleLabel: "A mapping in your config",
-        example: `"mappings": [{
+        blurb: "Update a single field without rewriting the whole file. Bloom also reads JSONC files with comments and trailing commas.",
+        exampleLabel: "Zed mapping",
+        example: `{
   "from": "font.face",
-  "to": "editor.fontFamily"
-}]`,
+  "to": "buffer_font_family"
+}`,
     },
     {
         name: "Ghostty",
-        extensions: ["key = value"],
+        extensions: [".ghostty", "key = value"],
         tone: "sage",
-        blurb: "Set the format to ghostty and Bloom writes Ghostty's native config — extensionless files included.",
-        exampleLabel: "~/.config/ghostty/config",
+        blurb: "Set the format to “ghostty” for files without an extension. Bloom updates the last active line for each setting.",
+        exampleLabel: "~/.config/ghostty/config.ghostty",
         example: `font-family = JetBrains Mono
 font-size = 13`,
     },
@@ -44,21 +44,24 @@ font-size = 13`,
         name: "TOML",
         extensions: [".toml"],
         tone: "lilac",
-        blurb: "Comments stay put while values change. Great for Starship and any other TOML app you use.",
+        blurb: "Select a palette you’ve defined in Starship. Bloom updates the value and preserves comments in the file.",
         exampleLabel: "~/.config/starship.toml",
         example: `palette = "catppuccin_mocha"
-# comments stay untouched`,
+# Use my dark palette`,
     },
     {
-        name: "Help adding more",
+        name: "Missing a format?",
         extensions: ["your idea here"],
         tone: "petal",
         wide: true,
-        blurb: "Bloom only speaks a handful of languages so far. I'm looking for people to help me extend the app. New formats, new editors, and fresh ideas are all welcome :3",
-        exampleLabel: "bring an app you love",
-        example: `# got a format in mind?
-# open an issue or a PR — every petal helps`,
-        href: site.links.github,
-        linkLabel: "Contribute on GitHub",
+        blurb: "Tell us which app you use and share a small example with any personal information removed. You can also contribute a new editor.",
+        exampleLabel: "Example request",
+        example: `Could Bloom update the font in
+my INI file?
+
+[editor]
+font = JetBrains Mono`,
+        href: site.links.issues,
+        linkLabel: "Open an issue",
     },
 ];

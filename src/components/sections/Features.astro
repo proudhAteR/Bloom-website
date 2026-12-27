@@ -18,10 +18,9 @@ const tones: Record<FeatureTone, string> = {
   <Container>
     <SectionHeading
       eyebrow="Why Bloom"
-      lead="Bloom links the config files you already use and keeps the values you care about in sync. Change it once: fonts, themes, whatever you share."
+      lead="Your editor and terminal may use different names for the same setting. Tell Bloom which keys to update in each file."
     >
-      Everything you change.<br />
-      Nothing you <em class="font-soft text-rose italic">repeat</em>.
+      One setting, <em class="font-soft text-rose italic">many apps</em>.
     </SectionHeading>
 
     <div class="landing-grid md:grid-cols-2">
@@ -39,7 +38,7 @@ const tones: Record<FeatureTone, string> = {
                 <span class="inline-flex size-11 shrink-0 items-center justify-center border-2 border-ink bg-cream text-ink shadow-sticker-sm">
                   <Icon name={feature.icon} class="size-5" strokeWidth={2.2} />
                 </span>
-                <span class="font-display text-2xl leading-none font-black text-ink/30 italic">
+                <span class="font-display text-2xl leading-none font-black text-mulberry italic">
                   {feature.number}
                 </span>
               </div>

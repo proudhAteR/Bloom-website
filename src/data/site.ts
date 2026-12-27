@@ -1,5 +1,5 @@
 /**
- * Site-wide content: brand, links, navigation and ticker copy.
+ * Site-wide content: brand, links and navigation.
  * Edit this file to point buttons and links somewhere new.
  */
 
@@ -10,7 +10,7 @@ export const site = {
   wordmark: "bloom",
   tagline: "One config, many petals.",
   description:
-    "Bloom is a tiny, open-source CLI that keeps your fonts and themes in sync across every app you love.",
+    "Set your font or theme in one place. Bloom is an open-source command-line tool that applies your settings across apps.",
   license: "MIT",
   repo,
 

@@ -6,7 +6,6 @@
     "@fontsource-variable/fraunces": "^6.0.0",
     "@fontsource-variable/lilex": "^6.0.0",
     "@fontsource-variable/nunito": "^6.0.0",
-    "@fontsource/caveat": "^6.0.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
     "satteri": "^0.11.7",
@@ -18,6 +17,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "check": "bun run build && tsc --noEmit && bun test",
     "deploy": "BLOOM_DOCS_DIR=github bun run build && wrangler deploy",
     "preview": "astro preview",
     "astro": "astro"

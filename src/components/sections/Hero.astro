@@ -2,7 +2,6 @@
 import TerminalPreview from "@/components/sections/TerminalPreview.astro";
 import Button from "@/components/ui/Button.astro";
 import Container from "@/components/ui/Container.astro";
-import Petals from "@/components/ui/Petals.astro";
 import StarField from "@/components/ui/StarField.astro";
 import { site } from "@/data/site";
 ---
@@ -13,14 +12,13 @@ import { site } from "@/data/site";
     aria-hidden="true"
   >
   </div>
-  <StarField variant="hero" />
-  <Petals />
+  <StarField class="hidden sm:block" />
 
   <Container class="relative pt-12 pb-4 sm:pt-16 sm:pb-6">
     <div class="mx-auto max-w-4xl text-center">
       <h1
         id="hero-title"
-        class="animate-rise font-display text-[clamp(3.1rem,8.8vw,6.6rem)] leading-[0.93] font-black tracking-[-0.04em] text-balance text-ink"
+        class="animate-rise font-display text-[clamp(min(3.1rem,12.5vw),8.8vw,6.6rem)] leading-[0.93] font-black tracking-[-0.04em] text-balance text-ink"
         style="animation-delay: 80ms"
       >
         One flower,<br />
@@ -31,7 +29,7 @@ import { site } from "@/data/site";
         class="animate-rise mx-auto mt-5 sm:mt-6 max-w-2xl text-[17px] leading-relaxed text-pretty text-mulberry sm:text-xl"
         style="animation-delay: 160ms"
       >
-        Hanndle all your configuration file with one command line application.
+        {site.description}
       </p>
 
       <div
@@ -41,7 +39,6 @@ import { site } from "@/data/site";
         <Button href="#quickstart" size="lg" icon="arrow-down">Get started</Button>
         <Button
           href={site.links.docs}
-          external
           variant="secondary"
           size="lg"
           iconLeft="book-open"

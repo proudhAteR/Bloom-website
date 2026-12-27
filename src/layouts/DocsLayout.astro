@@ -17,6 +17,7 @@ import Icon from "@/components/ui/Icon.astro";
 import Sparkle from "@/components/ui/Sparkle.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { docHref, groupDocs, type DocEntry } from "@/lib/docs";
+import Petals from "@/components/ui/Petals.astro";
 
 interface Props {
   entry: DocEntry;
@@ -42,6 +43,7 @@ const pageTitle = `${entry.data.title} · Bloom docs`;
   </Fragment>
   <Navbar />
   <main id="main" class="relative border-b-2 border-ink/10 bg-petal-soft">
+    <Petals />
     <div
       class="bg-dots pointer-events-none absolute inset-0 opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent_65%)]"
       aria-hidden="true"
@@ -52,14 +54,14 @@ const pageTitle = `${entry.data.title} · Bloom docs`;
       <div
         class="grid grid-cols-1 gap-8 lg:grid-cols-[15.5rem_minmax(0,1fr)] xl:grid-cols-[15.5rem_minmax(0,1fr)_12.5rem]"
       >
-        <aside class="hidden lg:block">
-          <div class="sticky top-24">
+        <aside aria-label="Docs navigation" class="hidden lg:block">
+          <div class="sticky top-4 max-h-[calc(100dvh-2rem)] overflow-y-auto pb-1 pr-1">
             <DocsSidebar groups={groups} currentId={entry.id} />
           </div>
         </aside>
 
         <div class="min-w-0">
-          <details class="group mb-4 border-2 border-ink bg-cream shadow-sticker-sm lg:hidden">
+          <details id="mobile-top-menu" class="group mb-4 border-2 border-ink bg-cream shadow-sticker-sm lg:hidden">
             <summary
               class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-mono text-xs font-semibold tracking-[0.14em] text-ink uppercase"
             >
@@ -96,9 +98,9 @@ const pageTitle = `${entry.data.title} · Bloom docs`;
                       <a
                         href={`#${heading.slug}`}
                         data-toc-link
-                        data-active={index === 0 ? "true" : "false"}
+                        aria-current={index === 0 ? "location" : undefined}
                         class:list={[
-                          "block border-l-2 border-transparent py-1.5 pr-2 text-[13px] leading-snug font-semibold text-mulberry no-underline transition-colors hover:text-rose",
+                          "block border-l-2 border-transparent py-1.5 pr-2 text-[13px] wrap-anywhere leading-snug font-semibold text-mulberry no-underline transition-colors hover:text-rose",
                           heading.depth === 3 ? "pl-6" : "pl-3",
                         ]}
                       >
@@ -125,7 +127,7 @@ const pageTitle = `${entry.data.title} · Bloom docs`;
                 {entry.data.group}
               </p>
               <h1
-                class="relative mt-3 font-display text-[2.35rem] leading-[1.03] font-black tracking-[-0.04em] text-ink sm:text-[3rem]"
+                class="relative mt-3 font-display text-[clamp(1.625rem,9vw,2.35rem)] wrap-anywhere leading-[1.03] font-black tracking-[-0.04em] text-ink sm:text-[3rem]"
               >
                 {entry.data.title}
               </h1>
@@ -182,10 +184,10 @@ const pageTitle = `${entry.data.title} · Bloom docs`;
           }
         </div>
 
-        <aside class="hidden xl:block">
+        <aside aria-label="On this page" class="hidden xl:block">
           {
             toc.length > 0 && (
-              <div class="sticky top-24">
+              <div class="sticky top-4 max-h-[calc(100dvh-2rem)] overflow-y-auto pb-1 pr-1">
                 <div class="border-2 border-ink bg-cream p-4 shadow-sticker-sm">
                   <p class="flex items-center gap-2 font-mono text-[10px] font-semibold tracking-[0.16em] text-mulberry uppercase">
                     <Sparkle class="size-3 text-blossom" />
@@ -197,9 +199,9 @@ const pageTitle = `${entry.data.title} · Bloom docs`;
                         <a
                           href={`#${heading.slug}`}
                           data-toc-link
-                          data-active={index === 0 ? "true" : "false"}
+                          aria-current={index === 0 ? "location" : undefined}
                           class:list={[
-                            "block border-l-2 border-transparent py-1.5 pr-2 text-[13px] leading-snug font-semibold text-mulberry no-underline transition-colors hover:text-rose data-[active=true]:border-rose data-[active=true]:bg-petal data-[active=true]:text-ink",
+                            "block border-l-2 border-transparent py-1.5 pr-2 text-[13px] wrap-anywhere leading-snug font-semibold text-mulberry no-underline transition-colors hover:text-rose",
                             heading.depth === 3 ? "pl-6" : "pl-3",
                           ]}
                         >
@@ -220,26 +222,9 @@ const pageTitle = `${entry.data.title} · Bloom docs`;
 
   <script>
     document.addEventListener("astro:page-load", () => {
-      // Copy buttons injected by the Markdown code-frame plugin.
-      document.querySelectorAll<HTMLButtonElement>(".code-frame-copy").forEach((button) => {
-        if (button.dataset.bound === "true") return;
-        button.dataset.bound = "true";
-
-        button.addEventListener("click", async () => {
-          const label = button.querySelector<HTMLElement>("[data-copy-label]");
-          const original = label?.textContent ?? "Copy";
-
-          try {
-            await navigator.clipboard.writeText(button.dataset.copy ?? "");
-            if (label) label.textContent = "Copied!";
-          } catch {
-            if (label) label.textContent = "Select & copy";
-          }
-
-          window.setTimeout(() => {
-            if (label) label.textContent = original;
-          }, 1600);
-        });
+      const docsMenu = document.querySelector<HTMLDetailsElement>("#mobile-top-menu");
+      document.querySelector('a[href="#mobile-top-menu"]')?.addEventListener("click", () => {
+        if (docsMenu) docsMenu.open = true;
       });
 
       // Hoverable "#" anchors on section headings.
@@ -253,41 +238,44 @@ const pageTitle = `${entry.data.title} · Bloom docs`;
         heading.append(anchor);
       });
 
-      // Highlight the table-of-contents entry for the section in view.
-      const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]")];
-      if (tocLinks.length > 0 && "IntersectionObserver" in window) {
-        const byId = new Map<string, HTMLAnchorElement[]>();
-        for (const link of tocLinks) {
-          const id = decodeURIComponent(link.hash.slice(1));
-          const list = byId.get(id) ?? [];
-          list.push(link);
-          byId.set(id, list);
-        }
-
-        const setActive = (id: string) => {
-          for (const link of tocLinks) {
-            const active = link.hash === `#${id}`;
-            link.dataset.active = String(active);
-          }
-        };
-
-        const observer = new IntersectionObserver(
-          (entries) => {
-            const visible = entries
-              .filter((entry) => entry.isIntersecting)
-              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-            if (visible.length > 0) setActive(visible[0].target.id);
-          },
-          { rootMargin: "-96px 0px -70% 0px", threshold: 0 },
-        );
-
-        document.addEventListener("astro:before-swap", () => observer.disconnect(), { once: true });
-
-        for (const id of byId.keys()) {
-          const heading = document.getElementById(id);
-          if (heading) observer.observe(heading);
-        }
+      // Pick the last heading above the reading line, even after a large scroll.
+      const headings = [...document.querySelectorAll<HTMLElement>(".docs-prose :is(h2,h3)[id]")];
+      const links = document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]");
+      for (const link of links) {
+        const menu = link.closest("details");
+        if (menu) link.addEventListener("click", () => { menu.open = false; });
       }
+      if (!headings.length) return;
+
+      let current: HTMLElement | undefined;
+      const update = () => {
+        const line = parseFloat(getComputedStyle(headings[0]).scrollMarginTop) + 2;
+        const active = headings.findLast((heading) => heading.getBoundingClientRect().top <= line) ?? headings[0];
+        if (active === current) return;
+        current = active;
+        for (const link of links) {
+          if (decodeURIComponent(link.hash.slice(1)) === active.id) {
+            link.setAttribute("aria-current", "location");
+            // Keep long outlines in view without scrolling the article itself.
+            const pane = link.closest<HTMLElement>("aside > div");
+            if (pane && pane.clientHeight) {
+              const top = link.getBoundingClientRect().top - pane.getBoundingClientRect().top;
+              if (top < 0 || top + link.offsetHeight > pane.clientHeight) {
+                pane.scrollTop += top - pane.clientHeight / 2;
+              }
+            }
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        }
+      };
+      update();
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      document.addEventListener("astro:before-swap", () => {
+        window.removeEventListener("scroll", update);
+        window.removeEventListener("resize", update);
+      }, { once: true });
     });
   </script>
 </BaseLayout>

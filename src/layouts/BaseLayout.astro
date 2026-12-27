@@ -4,6 +4,7 @@
  * Pages compose their own header/footer inside the default slot.
  */
 import "@/styles/global.css";
+import { site } from "@/data/site";
 
 interface Props {
   title?: string;
@@ -11,8 +12,8 @@ interface Props {
 }
 
 const {
-  title = "Bloom — One config, many petals.",
-  description = "Bloom is a tiny, open-source CLI that keeps your fonts and themes in sync across every app you love.",
+  title = `${site.name} — ${site.tagline}`,
+  description = site.description,
 } = Astro.props;
 ---
 
@@ -22,7 +23,12 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <slot name="head" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -40,5 +46,29 @@ const {
       Skip to content
     </a>
     <slot />
+    <script>
+      // Delegation also covers Markdown snippets after docs navigation.
+      const timers = new WeakMap<HTMLButtonElement, number>();
+      document.addEventListener("click", async (event) => {
+        if (!(event.target instanceof Element)) return;
+        const button = event.target.closest<HTMLButtonElement>("button[data-copy]");
+        const label = button?.querySelector("[data-copy-label]");
+        const code = button?.closest("[data-code-frame]")?.querySelector("pre code");
+        if (!button || !label || !code) return;
+
+        clearTimeout(timers.get(button));
+        try {
+          await navigator.clipboard.writeText((code.textContent ?? "").replace(/\n$/, ""));
+          label.textContent = "Copied!";
+        } catch {
+          window.getSelection()?.selectAllChildren(code);
+          label.textContent = "Copy manually";
+        }
+
+        timers.set(button, window.setTimeout(() => {
+          label.textContent = "Copy";
+        }, 1800));
+      });
+    </script>
   </body>
 </html>

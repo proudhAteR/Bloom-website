@@ -1,34 +1,35 @@
-/**
- * Steps shown in the "Quick start" section.
- */
-
 export interface QuickStep {
-  number: string;
   title: string;
   body: string;
-  label: string;
   code: string;
-  /** Text placed on the clipboard when it differs from the displayed code. */
-  copy?: string;
-  note?: string;
+  apply?: string;
+  guide: string;
+  link: string;
 }
 
-export const quickSteps: QuickStep[] = [
-  {
-    number: "02",
-    title: "Link your petals",
-    body: "Open Bloom's config and add an app, a path, and at least one mapping.",
-    label: "terminal",
-    code: ['bloom edit', '# opens ~/.config/bloom/config.json'].join("\n"),
-    copy: "bloom edit",
-  },
-  {
-    number: "03",
-    title: "Let it bloom",
-    body: "Preview a value, then apply your settings to every linked app at once.",
-    label: "terminal",
-    code: ['bloom peek -q', 'font.face', `bloom apply -f "JetBrains Mono"`].join("\n"),
-    copy: 'bloom apply -f "JetBrains Mono"',
-    note: "Override font, size, theme, or variant right from the command.",
-  },
-];
+export function quickSteps(install: string): QuickStep[] {
+  return [
+    {
+      title: "Install Bloom",
+      body: "On macOS or Linux, install Git and Bun first. Then run these commands in your terminal.",
+      code: install,
+      guide: "installation",
+      link: "Installation and updates",
+    },
+    {
+      title: "Link an app",
+      body: "Open Bloom’s config. Set a font, replace the blank petal with a mapping to an existing app file, then save and close the editor.",
+      code: "bloom edit",
+      guide: "configuration",
+      link: "See a complete config",
+    },
+    {
+      title: "Check and apply",
+      body: "Run the first command to see your saved font. If it looks right, run the second to update every linked app.",
+      code: "bloom peek -q 'font.face'",
+      apply: "bloom apply",
+      guide: "how-apply-works",
+      link: "How writes and backups work",
+    },
+  ];
+}

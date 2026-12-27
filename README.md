@@ -19,3 +19,7 @@ Without a sibling checkout, Astro uses the GitHub Contents API over HTTPS to lis
 ## Local development
 
 Run `bun install`, then `bun run astro dev --background`. Open `http://localhost:4321/docs/`. Use `bun run astro dev stop` to stop the server and `bun run build` to generate the static site in `dist/`.
+
+## Verify changes
+
+Run `bun run check` to rebuild the site, check TypeScript files, and test the generated pages for broken internal links, missing anchors, and quick-start command regressions. Use `BLOOM_DOCS_DIR=github bun run check` to check against the published docs before deploying.

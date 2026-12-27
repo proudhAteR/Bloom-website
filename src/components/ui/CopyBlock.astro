@@ -1,24 +1,22 @@
 ---
 /**
  * Code/terminal block with a copy button.
- * `copy` lets the button copy a shorter command than the one displayed.
  */
 import Icon from "./Icon.astro";
 
 interface Props {
   code: string;
-  copy?: string;
   label?: string;
   class?: string;
 }
 
-const { code, copy = code, label = "terminal", class: className = "" } = Astro.props;
+const { code, label = "terminal", class: className = "" } = Astro.props;
 ---
 
-<div class:list={["border-2 border-ink bg-night text-night-text", className]}>
-  <div class="flex items-center justify-between gap-3 border-b border-night-line px-3 py-2">
+<div data-code-frame class:list={["border-2 border-ink bg-night text-night-text", className]}>
+  <div class="flex items-center justify-between gap-1 border-b border-night-line px-3 py-2">
     <span class="flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-night-muted uppercase">
-      <span class="flex gap-1" aria-hidden="true">
+      <span class="hidden min-[360px]:flex gap-1" aria-hidden="true">
         <span class="size-2 bg-blossom"></span>
         <span class="size-2 bg-butter"></span>
         <span class="size-2 bg-sage"></span>
@@ -27,38 +25,13 @@ const { code, copy = code, label = "terminal", class: className = "" } = Astro.p
     </span>
     <button
       type="button"
-      data-copy={copy}
+      data-copy
       class="copy-btn inline-flex cursor-pointer items-center gap-1.5 border border-night-line bg-transparent px-2 py-1 font-mono text-[10px] font-semibold tracking-[0.12em] text-night-text uppercase transition-colors hover:border-night-pink hover:bg-night-card hover:text-night-pink"
       aria-label={`Copy ${label} to clipboard`}
     >
       <Icon name="copy" class="size-3" />
-      <span data-copy-label>Copy</span>
+      <span aria-live="polite" data-copy-label>Copy</span>
     </button>
   </div>
-  <pre class="p-3 font-mono text-[11px] leading-relaxed text-night-gold whitespace-pre-wrap break-words"><code>{code}</code></pre>
+  <pre class="p-3 font-mono text-xs leading-relaxed text-night-gold whitespace-pre-wrap wrap-anywhere"><code>{code}</code></pre>
 </div>
-
-<script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>("button[data-copy]");
-
-  buttons.forEach((button) => {
-    if (button.dataset.bound === "true") return;
-    button.dataset.bound = "true";
-
-    button.addEventListener("click", async () => {
-      const label = button.querySelector<HTMLElement>("[data-copy-label]");
-      const original = label?.textContent ?? "Copy";
-
-      try {
-        await navigator.clipboard.writeText(button.dataset.copy ?? "");
-        if (label) label.textContent = "Copied!";
-      } catch {
-        if (label) label.textContent = "Select & copy";
-      }
-
-      window.setTimeout(() => {
-        if (label) label.textContent = original;
-      }, 1600);
-    });
-  });
-</script>

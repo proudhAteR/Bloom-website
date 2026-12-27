@@ -29,8 +29,8 @@ export const features: Feature[] = [
     icon: "flower",
     tone: "petal",
     wide: true,
-    title: "One flower, many petals",
-    body: "Every linked app is a petal: a config file plus a few mappings. Change a setting once in Bloom, and every mapped petal follows.",
+    title: "What’s a petal?",
+    body: "A petal links an existing app config to Bloom. Here, the mapping reads font.face from Bloom and writes it to Ghostty’s font-family setting.",
     code: {
       label: "~/.config/bloom/config.json",
       content: `{
@@ -40,7 +40,7 @@ export const features: Feature[] = [
   },
   "petals": [{
     "name": "ghostty",
-    "path": "~/.config/ghostty/config",
+    "path": "~/.config/ghostty/config.ghostty",
     "format": "ghostty",
     "mappings": [{
       "from": "font.face",
@@ -55,7 +55,7 @@ export const features: Feature[] = [
     icon: "braces",
     tone: "butter",
     title: "Dynamic paths",
-    body: "Point a mapping at another part of your config with a placeholder. Pick one palette, and every petal gets the right name.",
+    body: "Use a placeholder to look up the right theme name for each app. Here, theme.palette selects a preset and the mapping reads its Ghostty theme.",
     code: {
       label: "A petal's mapping",
       content: `{
@@ -69,7 +69,7 @@ export const features: Feature[] = [
     icon: "eye",
     tone: "sage",
     title: "Peek before you apply",
-    body: "Not sure what a path resolves to? Peek prints any value from your config without touching a single app file.",
+    body: "Check a value in your Bloom config without changing any app files. This command prints the saved font name.",
     code: {
       label: "Terminal",
       content: `$ bloom peek -q 'font.face'
@@ -80,16 +80,16 @@ export const features: Feature[] = [
     number: "04",
     icon: "shield",
     tone: "lilac",
-    title: "Safe by default",
-    body: "Every mapping is validated and every edit is prepared before anything gets written. A missing reference stops the run.",
-    chips: ["Automatic backups", "All-or-nothing writes"],
+    title: "Checks before writes",
+    body: "Bloom prepares every edit before updating any app. It then backs up and writes one file at a time. If a write fails, earlier changes remain.",
+    chips: ["Automatic backups", "Staged edits"],
   },
   {
     number: "05",
     icon: "terminal",
     tone: "cream",
     title: "Tiny CLI, big bloom",
-    body: "Three friendly commands and nothing to babysit. Edit, peek, apply — then get back to the fun part: tinkering :3.",
+    body: "Edit your config, check the values, and apply them when you’re ready. Bloom runs on demand, so there’s no background service.",
     chips: ["bloom edit", "bloom peek", "bloom apply"],
   },
 ];

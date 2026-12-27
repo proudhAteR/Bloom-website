@@ -5,8 +5,15 @@ import Icon from "@/components/ui/Icon.astro";
 import { site } from "@/data/site";
 
 const isDocs = Astro.url.pathname.startsWith(site.links.docs) || Astro.url.pathname === "/docs";
+const docsLinks = isDocs
+  ? [
+      { href: "#mobile-top-menu", label: "Docs menu", display: "inline-flex md:hidden" },
+      { href: site.links.docs, label: "Docs", display: "hidden md:inline-flex" },
+    ]
+  : [{ href: site.links.docs, label: "Docs", display: "inline-flex" }];
+
 const action =
-  "inline-flex size-10 shrink-0 items-center justify-center gap-2 border-2 border-ink shadow-sticker-sm transition-colors focus-visible:outline-rose-deep";
+  "size-10 shrink-0 items-center justify-center gap-2 border-2 border-ink shadow-sticker-sm transition-colors focus-visible:outline-rose-deep sm:w-auto sm:px-4";
 ---
 
 <header class="sticky md:static top-0 z-50 border-b-2 border-ink/10 bg-milk/90 backdrop-blur-md">
@@ -19,28 +26,39 @@ const action =
     </a>
 
     <nav aria-label="Main" class="flex items-center gap-3">
+      {!isDocs && (
+        <div class="mr-3 hidden items-center gap-6 md:flex">
+          {site.footer.explore.filter((link) => link.href !== site.links.docs).map((link) => (
+            <a href={link.href} class="font-bold hover:text-rose-deep hover:underline">{link.label}</a>
+          ))}
+        </div>
+      )}
       <a
         href={site.links.github}
         target="_blank"
         rel="noopener noreferrer"
-        class:list={[action, "bg-cream text-ink hover:bg-butter-soft sm:w-auto sm:px-4"]}
+        class:list={[action, "inline-flex bg-cream text-ink hover:bg-butter-soft"]}
       >
         <Icon name="github" class="size-4" />
-        <span class="sr-only text-sm font-extrabold sm:not-sr-only">Star on GitHub</span>
+        <span class="sr-only text-sm font-extrabold sm:not-sr-only">GitHub</span>
       </a>
 
-      <a
-        href={site.links.docs}
-        aria-label="Documentation"
-        title="Documentation"
-        aria-current={isDocs ? "location" : undefined}
-        class:list={[
-          action,
-          isDocs ? "bg-petal-deep text-rose-deep hover:bg-petal" : "bg-cream text-ink hover:bg-petal",
-        ]}
-      >
-        <Icon name="book-open" class="size-5" />
-      </a>
+      {docsLinks.map(({ href, label, display }) => (
+        <a
+          href={href}
+          aria-label={label}
+          title={label}
+          aria-current={isDocs && href === site.links.docs ? "location" : undefined}
+          class:list={[
+            action,
+            display,
+            isDocs ? "bg-petal-deep text-rose-deep hover:bg-petal" : "bg-cream text-ink hover:bg-petal",
+          ]}
+        >
+          <Icon name="book-open" class="size-5" />
+          <span class="hidden text-sm font-extrabold sm:inline">Docs</span>
+        </a>
+      ))}
     </nav>
   </Container>
 </header>

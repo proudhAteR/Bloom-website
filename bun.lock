@@ -9,7 +9,6 @@
         "@fontsource-variable/fraunces": "^6.0.0",
         "@fontsource-variable/lilex": "^6.0.0",
         "@fontsource-variable/nunito": "^6.0.0",
-        "@fontsource/caveat": "^6.0.0",
         "@tailwindcss/vite": "^4.3.5",
         "astro": "^7.4.14",
         "satteri": "^0.11.7",
@@ -178,8 +177,6 @@
     "@fontsource-variable/lilex": ["@fontsource-variable/lilex@6.0.0", "", {}, "sha512-roCWaM6dmGGfHSXVQLOrjoZ7ycCRaCINR18gXtR7HrjWthuxzwayaLuRbPmDCZ6YNJfM9g6S6abLILKwVuaH/A=="],
 
     "@fontsource-variable/nunito": ["@fontsource-variable/nunito@6.0.0", "", {}, "sha512-qByJzvwLcMfSxFI0w32xCHpchUTwcvzn2eKBpR7zz33fpDF6VX828xUqrl7JS0dA+IOEKbXHlmZM9Rszb5kpkg=="],
-
-    "@fontsource/caveat": ["@fontsource/caveat@6.0.0", "", {}, "sha512-F2+7r93mjaowUUAqIDzuvBhBnp58Tfu1HXWZVerpLK+f5qehEAUOVgeZuIqDxPvfQw2gVgDRUFsu016P8G/0zQ=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 

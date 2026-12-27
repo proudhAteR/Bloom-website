@@ -90,7 +90,7 @@ export const docsHastPlugin = defineHastPlugin({
       if (node.tagName === "table") {
         ctx.replaceNode(
           node,
-          element("div", { className: ["table-scroll"] }, [node]),
+          element("div", { className: ["table-scroll"], tabIndex: 0, role: "group", ariaLabel: "Scrollable table" }, [node]),
         );
         return;
       }
@@ -101,7 +101,6 @@ export const docsHastPlugin = defineHastPlugin({
       if (!hasCode) return;
 
       const language = readLanguage(node);
-      const copyText = ctx.textContent(node).replace(/\n$/, "");
 
       const bar = element("div", { className: ["code-frame-bar"] }, [
         element("span", { className: ["code-frame-dots"], ariaHidden: "true" }, [
@@ -115,17 +114,17 @@ export const docsHastPlugin = defineHastPlugin({
           {
             type: "button",
             className: ["code-frame-copy"],
-            dataCopy: copyText,
+            dataCopy: "",
             ariaLabel: `Copy ${language} snippet to clipboard`,
           },
           [
             COPY_ICON,
-            element("span", { dataCopyLabel: "true" }, [text("Copy")]),
+            element("span", { dataCopyLabel: "true", ariaLive: "polite" }, [text("Copy")]),
           ],
         ),
       ]);
 
-      ctx.replaceNode(node, element("div", { className: ["code-frame"] }, [bar, node]));
+      ctx.replaceNode(node, element("div", { className: ["code-frame"], dataCodeFrame: "" }, [bar, node]));
     },
   },
 });
