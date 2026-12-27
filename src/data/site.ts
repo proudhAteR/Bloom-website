@@ -15,7 +15,6 @@ export const site = {
   repo,
 
   links: {
-    home: '/',
     github: repo,
     readme: `${repo}#readme`,
     issues: `${repo}/issues`,
