@@ -8,10 +8,13 @@ import { getDocs } from "@/lib/docs";
 
 // Share the install command with /docs/installation/.
 const guide = (await getDocs()).find((doc) => doc.id === "installation");
-const install = guide?.body?.match(/^```sh\r?\n([\s\S]*?)^```/m)?.[1]?.trim();
-if (!install?.includes("./install.sh")) {
+const instructions = guide?.body ?? "";
+const source = instructions.match(/^```sh\r?\n(git clone [\s\S]*?)^```/m)?.[1]?.trim();
+if (!source || !instructions.includes("./install.sh")) {
   throw new Error("Expected source installation instructions in docs/installation.md");
 }
+// Older guides describe the installer in prose after the development commands.
+const install = source.includes("./install.sh") ? source : `${source}\n./install.sh`;
 const steps: QuickStep[] = [
   {
     number: "01",
