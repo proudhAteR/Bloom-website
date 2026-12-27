@@ -11,7 +11,6 @@ export const site = {
   tagline: "One config, many petals.",
   description:
     "Bloom is a tiny, open-source CLI that keeps your fonts and themes in sync across every app you love.",
-  version: "v0.0.3",
   license: "MIT",
   repo,
 
@@ -23,27 +22,6 @@ export const site = {
     docs: "/docs/",
   },
 
-  nav: [
-    { label: "Features", href: "/#features" },
-    { label: "Formats", href: "/#formats" },
-    { label: "Quick start", href: "/#quickstart" },
-    { label: "Open source", href: "/#open-source" },
-  ],
-
-  install: [
-    "git clone https://github.com/proudhAteR/bloom.git",
-    "cd bloom && bun install && ./install.sh",
-  ],
-
-  ticker: [
-    "MIT licensed",
-    "One config, many petals",
-    "JSON · Ghostty · TOML",
-    "Built with Bun + TypeScript",
-    "Fonts & themes in sync",
-    "Open source, always",
-  ],
-
   footer: {
     explore: [
       { label: "Features", href: "/#features" },
@@ -53,7 +31,6 @@ export const site = {
     ],
     project: [
       { label: "GitHub", href: repo },
-      { label: "README", href: `${repo}#readme` },
       { label: "Issues", href: `${repo}/issues` },
       { label: "License", href: `${repo}/blob/main/LICENSE` },
     ],
