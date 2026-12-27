@@ -26,10 +26,12 @@ export const formats: FormatCard[] = [
         tone: "butter",
         blurb: "Update a single field without rewriting the whole file. Bloom also reads JSONC files with comments and trailing commas.",
         exampleLabel: "Zed mapping",
-        example: `{
-  "from": "font.face",
-  "to": "buffer_font_family"
-}`,
+        example: `
+          {
+            "ui_font_family": "JetBrains Mono",
+            "buffer_font_family": "JetBrains Mono"
+          }
+        `,
     },
     {
         name: "Ghostty",
@@ -37,8 +39,10 @@ export const formats: FormatCard[] = [
         tone: "sage",
         blurb: "Set the format to “ghostty” for files without an extension. Bloom updates the last active line for each setting.",
         exampleLabel: "~/.config/ghostty/config.ghostty",
-        example: `font-family = JetBrains Mono
-font-size = 13`,
+        example: `
+          font-family = JetBrains Mono
+          font-size = 13
+        `,
     },
     {
         name: "TOML",
@@ -46,8 +50,10 @@ font-size = 13`,
         tone: "lilac",
         blurb: "Select a palette you’ve defined in Starship. Bloom updates the value and preserves comments in the file.",
         exampleLabel: "~/.config/starship.toml",
-        example: `palette = "catppuccin_mocha"
-# Use my dark palette`,
+        example: `
+          palette = "catppuccin_mocha"
+          # Use my dark palette
+        `,
     },
     {
         name: "Missing a format?",
@@ -56,11 +62,10 @@ font-size = 13`,
         wide: true,
         blurb: "Tell us which app you use and share a small example with any personal information removed. You can also contribute a new editor.",
         exampleLabel: "Example request",
-        example: `Could Bloom update the font in
-my INI file?
-
-[editor]
-font = JetBrains Mono`,
+        example: `
+          Could Bloom update the font in
+          my INI file?
+        `,
         href: site.links.issues,
         linkLabel: "Open an issue",
     },

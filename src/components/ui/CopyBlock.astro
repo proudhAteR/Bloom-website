@@ -4,6 +4,8 @@
  */
 import Icon from "./Icon.astro";
 
+import { format_code } from "@/lib/format-terminal-code";
+
 interface Props {
   code: string;
   label?: string;
@@ -33,5 +35,5 @@ const { code, label = "terminal", class: className = "" } = Astro.props;
       <span aria-live="polite" data-copy-label>Copy</span>
     </button>
   </div>
-  <pre class="p-3 font-mono text-xs leading-relaxed text-night-gold whitespace-pre-wrap wrap-anywhere"><code>{code}</code></pre>
+  <pre class="p-3 font-mono text-xs leading-relaxed text-night-gold whitespace-pre-wrap wrap-anywhere"><code>{format_code(code)}</code></pre>
 </div>

@@ -33,21 +33,23 @@ export const features: Feature[] = [
     body: "A petal links an existing app config to Bloom. Here, the mapping reads font.face from Bloom and writes it to Ghostty’s font-family setting.",
     code: {
       label: "~/.config/bloom/config.json",
-      content: `{
-  "font": {
-    "face": "JetBrains Mono",
-    "size": 13
-  },
-  "petals": [{
-    "name": "ghostty",
-    "path": "~/.config/ghostty/config.ghostty",
-    "format": "ghostty",
-    "mappings": [{
-      "from": "font.face",
-      "to": "font-family"
-    }]
-  }]
-}`,
+      content: `
+        {
+          "font": {
+            "face": "JetBrains Mono",
+            "size": 13
+          },
+          "petals": [{
+            "name": "ghostty",
+            "path": "~/.config/ghostty/config.ghostty",
+            "format": "ghostty",
+            "mappings": [{
+              "from": "font.face",
+              "to": "font-family"
+            }]
+          }]
+        }
+      `,
     },
   },
   {
@@ -58,10 +60,12 @@ export const features: Feature[] = [
     body: "Use a placeholder to look up the right value for each app. Here, the active palette supplies a Zed theme and theme.variant picks regular or italic.",
     code: {
       label: "A petal's mapping",
-      content: `{
-  "from": "theme.active.zed.\${theme.variant}",
-  "to": "theme"
-}`
+      content: `
+        {
+          "from": "theme.active.zed.\${theme.variant}",
+          "to": "theme"
+        }
+      `
     },
   },
   {
@@ -72,8 +76,10 @@ export const features: Feature[] = [
     body: "Check a value in your Bloom config without changing any app files. This command prints the saved font name.",
     code: {
       label: "Terminal",
-      content: `$ bloom peek -q 'font.face'
-"JetBrains Mono"`,
+      content: `
+        $ bloom peek -q 'font.face'
+        "JetBrains Mono"
+      `,
     },
   },
   {

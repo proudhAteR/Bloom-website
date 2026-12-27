@@ -2,6 +2,8 @@
 /**
  * Small, non-interactive code card used inside feature and format cards.
  */
+import { format_code } from "@/lib/format-terminal-code";
+
 interface Props {
   code: string;
   label?: string;
@@ -26,5 +28,5 @@ const { code, label, class: className = "" } = Astro.props;
       </div>
     )
   }
-  <pre class="p-3 font-mono text-xs leading-relaxed text-night-gold whitespace-pre-wrap wrap-anywhere"><code>{code}</code></pre>
+  <pre class="p-3 font-mono text-xs leading-relaxed text-night-gold whitespace-pre-wrap wrap-anywhere"><code>{format_code(code)}</code></pre>
 </div>
