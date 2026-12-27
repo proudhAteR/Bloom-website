@@ -55,11 +55,11 @@ export const features: Feature[] = [
     icon: "braces",
     tone: "butter",
     title: "Dynamic paths",
-    body: "Use a placeholder to look up the right theme name for each app. Here, theme.palette selects a preset and the mapping reads its Ghostty theme.",
+    body: "Use a placeholder to look up the right value for each app. Here, the active palette supplies a Zed theme and theme.variant picks regular or italic.",
     code: {
       label: "A petal's mapping",
       content: `{
-  "from": "theme.presets.palettes.\${theme.palette}.ghostty",
+  "from": "theme.active.zed.\${theme.variant}",
   "to": "theme"
 }`
     },
