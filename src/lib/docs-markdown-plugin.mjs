@@ -5,6 +5,7 @@
  * needed in the Markdown files.
  */
 import { defineHastPlugin } from "satteri";
+import { site } from "../data/site.ts";
 
 const COPY_ICON = {
   type: "element",
@@ -66,7 +67,7 @@ function text(value) {
 }
 
 export const docsHastPlugin = defineHastPlugin({
-  name: "bloom-docs-code-frames",
+  name: "bloom-docs",
   element: {
     filter: ["pre", "table", "a"],
     visit(node, ctx) {
@@ -74,10 +75,11 @@ export const docsHastPlugin = defineHastPlugin({
       if (node.tagName === "a") {
         const href = node.properties?.href;
         if (typeof href === "string") {
-          const url = href.replace(
-            /^\.\/([\w-]+)\.md(?=[?#]|$)/,
-            (_, slug) => slug === "index" ? "/docs/" : `/docs/${slug}/`,
-          );
+          const url = href
+            .replace(/^\.\.\/LICENSE(?=[?#]|$)/, site.links.license)
+            .replace(/^(?:\.\/)?([\w-]+)\.md(?=[?#]|$)/, (_, slug) =>
+              slug === "index" ? "/docs/" : `/docs/${slug}/`,
+            );
           if (url !== href) {
             ctx.replaceNode(node, element("a", { ...node.properties, href: url }, node.children));
           }

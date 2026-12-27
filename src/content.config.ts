@@ -5,6 +5,7 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { fetchDocs } from "./lib/github-docs";
+import markdownPlugin from "./lib/docs-markdown-plugin.mjs?raw";
 
 const source = process.env.BLOOM_DOCS_DIR;
 const local = resolve(source || "../bloom/docs");
@@ -22,10 +23,11 @@ const docs = defineCollection({
   loader: {
     name: "bloom-docs",
     async load(context) {
-      // A source switch gives the same slugs new paths in Astro's cache.
-      if (context.meta.get("directory") !== directory) context.store.clear();
+      // Astro caches rendered HTML by file contents, even when link rules change.
+      const sourceKey = context.generateDigest({ directory, markdownPlugin });
+      if (context.meta.get("sourceKey") !== sourceKey) context.store.clear();
       await files.load(context);
-      context.meta.set("directory", directory);
+      context.meta.set("sourceKey", sourceKey);
     },
   },
   schema: z.object({
