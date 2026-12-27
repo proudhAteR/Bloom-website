@@ -4,6 +4,10 @@
  * Pages render Markdown with `render(entry)` and drop the result in the slot —
  * sidebar, table of contents, code frames and prev/next links are automatic.
  */
+import { ClientRouter } from "astro:transitions";
+import nunito from "@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2?url";
+import fraunces from "@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2?url";
+import lilex from "@fontsource-variable/lilex/files/lilex-latin-wght-normal.woff2?url";
 import type { MarkdownHeading } from "astro";
 import DocsSidebar from "@/components/docs/DocsSidebar.astro";
 import Footer from "@/components/sections/Footer.astro";
@@ -30,6 +34,12 @@ const pageTitle = `${entry.data.title} · Bloom docs`;
 ---
 
 <BaseLayout title={pageTitle} description={entry.data.description}>
+  <Fragment slot="head">
+    {[nunito, fraunces, lilex].map((href) => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin="anonymous" />
+    ))}
+    <ClientRouter fallback="swap" />
+  </Fragment>
   <Navbar />
   <main id="main" class="relative border-b-2 border-ink/10 bg-petal-soft">
     <div
@@ -38,7 +48,7 @@ const pageTitle = `${entry.data.title} · Bloom docs`;
     >
     </div>
 
-    <Container wide class="relative py-10 sm:py-14">
+    <Container wide class="relative pt-6 pb-10 sm:py-10 lg:py-12">
       <div
         class="grid grid-cols-1 gap-8 lg:grid-cols-[15.5rem_minmax(0,1fr)] xl:grid-cols-[15.5rem_minmax(0,1fr)_12.5rem]"
       >
@@ -69,7 +79,7 @@ const pageTitle = `${entry.data.title} · Bloom docs`;
 
           {
             toc.length > 0 && (
-              <details class="group mb-5 border-2 border-ink bg-cream shadow-sticker-sm xl:hidden">
+              <details class="group mb-4 border-2 border-ink bg-cream shadow-sticker-sm xl:hidden">
                 <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-mono text-xs font-semibold tracking-[0.14em] text-ink uppercase">
                   <span class="flex items-center gap-2">
                     <Sparkle class="size-3.5 text-blossom" />
@@ -137,7 +147,7 @@ const pageTitle = `${entry.data.title} · Bloom docs`;
                 {prev ? (
                   <a
                     href={docHref(prev.id)}
-                    class="group flex flex-col border-2 border-ink bg-cream p-4 shadow-sticker-sm no-underline transition-all duration-150 hover:-translate-y-0.5 hover:shadow-sticker"
+                    class="group flex flex-col border-2 border-ink bg-cream p-4 shadow-sticker-sm no-underline transition-shadow duration-150 hover:shadow-sticker"
                   >
                     <span class="flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-[0.14em] text-mulberry uppercase">
                       <Icon name="arrow-right" class="size-3.5 rotate-180" />
@@ -154,7 +164,7 @@ const pageTitle = `${entry.data.title} · Bloom docs`;
                 {next ? (
                   <a
                     href={docHref(next.id)}
-                    class="group flex flex-col border-2 border-ink bg-cream p-4 shadow-sticker-sm no-underline transition-all duration-150 hover:-translate-y-0.5 hover:shadow-sticker sm:items-end sm:text-right"
+                    class="group flex flex-col border-2 border-ink bg-cream p-4 shadow-sticker-sm no-underline transition-shadow duration-150 hover:shadow-sticker sm:items-end sm:text-right"
                   >
                     <span class="flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-[0.14em] text-mulberry uppercase">
                       Next
@@ -209,71 +219,75 @@ const pageTitle = `${entry.data.title} · Bloom docs`;
   <Footer />
 
   <script>
-    // Copy buttons injected by the Markdown code-frame plugin.
-    document.querySelectorAll<HTMLButtonElement>(".code-frame-copy").forEach((button) => {
-      if (button.dataset.bound === "true") return;
-      button.dataset.bound = "true";
+    document.addEventListener("astro:page-load", () => {
+      // Copy buttons injected by the Markdown code-frame plugin.
+      document.querySelectorAll<HTMLButtonElement>(".code-frame-copy").forEach((button) => {
+        if (button.dataset.bound === "true") return;
+        button.dataset.bound = "true";
 
-      button.addEventListener("click", async () => {
-        const label = button.querySelector<HTMLElement>("[data-copy-label]");
-        const original = label?.textContent ?? "Copy";
+        button.addEventListener("click", async () => {
+          const label = button.querySelector<HTMLElement>("[data-copy-label]");
+          const original = label?.textContent ?? "Copy";
 
-        try {
-          await navigator.clipboard.writeText(button.dataset.copy ?? "");
-          if (label) label.textContent = "Copied!";
-        } catch {
-          if (label) label.textContent = "Select & copy";
-        }
+          try {
+            await navigator.clipboard.writeText(button.dataset.copy ?? "");
+            if (label) label.textContent = "Copied!";
+          } catch {
+            if (label) label.textContent = "Select & copy";
+          }
 
-        window.setTimeout(() => {
-          if (label) label.textContent = original;
-        }, 1600);
+          window.setTimeout(() => {
+            if (label) label.textContent = original;
+          }, 1600);
+        });
       });
-    });
 
-    // Hoverable "#" anchors on section headings.
-    document.querySelectorAll<HTMLElement>(".docs-prose h2[id], .docs-prose h3[id]").forEach((heading) => {
-      if (heading.querySelector(".heading-anchor")) return;
-      const anchor = document.createElement("a");
-      anchor.href = `#${heading.id}`;
-      anchor.className = "heading-anchor";
-      anchor.textContent = "#";
-      anchor.setAttribute("aria-label", `Link to ${heading.textContent?.trim() ?? "this section"}`);
-      heading.append(anchor);
-    });
+      // Hoverable "#" anchors on section headings.
+      document.querySelectorAll<HTMLElement>(".docs-prose h2[id], .docs-prose h3[id]").forEach((heading) => {
+        if (heading.querySelector(".heading-anchor")) return;
+        const anchor = document.createElement("a");
+        anchor.href = `#${heading.id}`;
+        anchor.className = "heading-anchor";
+        anchor.textContent = "#";
+        anchor.setAttribute("aria-label", `Link to ${heading.textContent?.trim() ?? "this section"}`);
+        heading.append(anchor);
+      });
 
-    // Highlight the table-of-contents entry for the section in view.
-    const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]")];
-    if (tocLinks.length > 0 && "IntersectionObserver" in window) {
-      const byId = new Map<string, HTMLAnchorElement[]>();
-      for (const link of tocLinks) {
-        const id = decodeURIComponent(link.hash.slice(1));
-        const list = byId.get(id) ?? [];
-        list.push(link);
-        byId.set(id, list);
-      }
-
-      const setActive = (id: string) => {
+      // Highlight the table-of-contents entry for the section in view.
+      const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]")];
+      if (tocLinks.length > 0 && "IntersectionObserver" in window) {
+        const byId = new Map<string, HTMLAnchorElement[]>();
         for (const link of tocLinks) {
-          const active = link.hash === `#${id}`;
-          link.dataset.active = String(active);
+          const id = decodeURIComponent(link.hash.slice(1));
+          const list = byId.get(id) ?? [];
+          list.push(link);
+          byId.set(id, list);
         }
-      };
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          const visible = entries
-            .filter((entry) => entry.isIntersecting)
-            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-          if (visible.length > 0) setActive(visible[0].target.id);
-        },
-        { rootMargin: "-96px 0px -70% 0px", threshold: 0 },
-      );
+        const setActive = (id: string) => {
+          for (const link of tocLinks) {
+            const active = link.hash === `#${id}`;
+            link.dataset.active = String(active);
+          }
+        };
 
-      for (const id of byId.keys()) {
-        const heading = document.getElementById(id);
-        if (heading) observer.observe(heading);
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((entry) => entry.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (visible.length > 0) setActive(visible[0].target.id);
+          },
+          { rootMargin: "-96px 0px -70% 0px", threshold: 0 },
+        );
+
+        document.addEventListener("astro:before-swap", () => observer.disconnect(), { once: true });
+
+        for (const id of byId.keys()) {
+          const heading = document.getElementById(id);
+          if (heading) observer.observe(heading);
+        }
       }
-    }
+    });
   </script>
 </BaseLayout>
