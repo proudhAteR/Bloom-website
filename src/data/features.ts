@@ -29,8 +29,8 @@ export const features: Feature[] = [
     icon: "flower",
     tone: "petal",
     wide: true,
-    title: "One config, many petals",
-    body: "Every linked app is a petal: a config file plus a few mappings. Change a setting once in Bloom, and every petal follows.",
+    title: "One flower, many petals",
+    body: "Every linked app is a petal: a config file plus a few mappings. Change a setting once in Bloom, and every mapped petal follows.",
     code: {
       label: "~/.config/bloom/config.json",
       content: `{
@@ -69,7 +69,7 @@ export const features: Feature[] = [
     icon: "eye",
     tone: "sage",
     title: "Peek before you apply",
-    body: "Not sure what a placeholder resolves to? Peek prints any value from your config without touching a single app file.",
+    body: "Not sure what a path resolves to? Peek prints any value from your config without touching a single app file.",
     code: {
       label: "Terminal",
       content: `$ bloom peek -q 'font.face'
@@ -89,7 +89,7 @@ export const features: Feature[] = [
     icon: "terminal",
     tone: "cream",
     title: "Tiny CLI, big bloom",
-    body: "Three friendly commands and nothing to babysit. Edit, peek, apply — then get back to the fun part: tinkering.",
+    body: "Three friendly commands and nothing to babysit. Edit, peek, apply — then get back to the fun part: tinkering :3.",
     chips: ["bloom edit", "bloom peek", "bloom apply"],
   },
 ];
