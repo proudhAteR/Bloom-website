@@ -1,5 +1,13 @@
 # Bloom website
 
+## Cloudflare deployment
+
+Run `bun install` and, if needed, `bunx wrangler login` with the Cloudflare account that manages `proudhater.win`.
+
+Run `bun run deploy --dry-run` to build and check the upload without publishing. Run `bun run deploy` to publish. Both commands fetch the docs from Bloom’s GitHub main branch, even when a local checkout exists.
+
+Wrangler uploads `dist/` to the separate `bloom-website` Worker. On the first deployment, Cloudflare sets up DNS and HTTPS for [bloom.proudhater.win](https://bloom.proudhater.win) using the custom domain in `wrangler.jsonc`.
+
 ## Shared documentation
 
 Edit Markdown in the [Bloom CLI repository](https://github.com/proudhAteR/bloom/tree/main/docs). The website owns the layout and navigation. Astro reads the Markdown directly from `../bloom/docs/` when the two projects are siblings. To use a different checkout, set `BLOOM_DOCS_DIR` to its docs directory.

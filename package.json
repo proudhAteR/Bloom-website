@@ -18,12 +18,14 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "deploy": "BLOOM_DOCS_DIR=github bun run build && wrangler deploy",
     "preview": "astro preview",
     "astro": "astro"
   },
   "type": "module",
   "devDependencies": {
     "@types/bun": "^1.5.0",
-    "typescript": "^7.1.2"
+    "typescript": "^7.1.2",
+    "wrangler": "^4.99.0"
   }
 }
