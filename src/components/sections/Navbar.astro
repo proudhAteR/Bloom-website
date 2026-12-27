@@ -6,10 +6,7 @@ import { site } from "@/data/site";
 
 const isDocs = Astro.url.pathname.startsWith(site.links.docs) || Astro.url.pathname === "/docs";
 const docsLinks = isDocs
-  ? [
-      { href: "#mobile-top-menu", label: "Docs menu", display: "inline-flex md:hidden" },
-      { href: site.links.docs, label: "Docs", display: "hidden md:inline-flex" },
-    ]
+  ? [{ href: "#mobile-top-menu", label: "Docs menu", display: "inline-flex md:hidden" }]
   : [{ href: site.links.docs, label: "Docs", display: "inline-flex" }];
 
 const action =
@@ -26,13 +23,6 @@ const action =
     </a>
 
     <nav aria-label="Main" class="flex items-center gap-3">
-      {!isDocs && (
-        <div class="mr-3 hidden items-center gap-6 md:flex">
-          {site.footer.explore.filter((link) => link.href !== site.links.docs).map((link) => (
-            <a href={link.href} class="font-bold hover:text-rose-deep hover:underline">{link.label}</a>
-          ))}
-        </div>
-      )}
       <a
         href={site.links.github}
         target="_blank"
