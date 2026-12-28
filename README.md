@@ -2,11 +2,11 @@
 
 ## Cloudflare deployment
 
-Run `bun install` and, if needed, `bunx wrangler login` with the Cloudflare account that manages `proudhater.win`.
+Run `bun install` to install the project’s Cloudflare CLI. If needed, run `bunx cf auth login` with the Cloudflare account that manages `proudhater.win`.
 
 Run `bun run deploy --dry-run` to build and check the upload without publishing. Run `bun run deploy` to publish. Both commands fetch the docs from Bloom’s GitHub main branch, even when a local checkout exists.
 
-Wrangler uploads `dist/` to the separate `bloom-website` Worker. On the first deployment, Cloudflare sets up DNS and HTTPS for [bloom.proudhater.win](https://bloom.proudhater.win) using the custom domain in `wrangler.jsonc`.
+The Astro Cloudflare adapter writes the build to `.cloudflare/output/v1/`. The deploy script runs `cf deploy --prebuilt` to publish that build to the `bloom-website` Worker. The Worker name and custom domain [bloom.proudhater.win](https://bloom.proudhater.win) are configured in `cloudflare.config.ts`.
 
 ## Shared documentation
 
@@ -18,7 +18,7 @@ Without a sibling checkout, Astro uses the GitHub Contents API over HTTPS to lis
 
 ## Local development
 
-Run `bun install`, then `bun run astro dev --background`. Open `http://localhost:4321/docs/`. Use `bun run astro dev stop` to stop the server and `bun run build` to generate the static site in `dist/`.
+Run `bun install`, then `bun run astro dev --background`. Open `http://localhost:4321/docs/`. Use `bun run astro dev stop` to stop the server and `bun run build` to generate the static site in `.cloudflare/output/v1/workers/default/assets/`.
 
 ## Verify changes
 
