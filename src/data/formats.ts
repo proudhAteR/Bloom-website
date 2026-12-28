@@ -28,8 +28,8 @@ export const formats: FormatCard[] = [
         exampleLabel: "Zed mapping",
         example: `
           {
-            "ui_font_family": "JetBrains Mono",
-            "buffer_font_family": "JetBrains Mono"
+            "ui_font_family": "Lilex",
+            "buffer_font_family": "Lilex"
           }
         `,
     },
