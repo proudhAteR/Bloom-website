@@ -2,12 +2,13 @@
   "name": "bloom-website",
   "version": "0.0.1",
   "dependencies": {
+    "@astrojs/cloudflare": "^15.0.0",
     "@astrojs/markdown-satteri": "^0.5.1",
     "@fontsource-variable/fraunces": "^6.0.0",
     "@fontsource-variable/lilex": "^6.0.0",
     "@fontsource-variable/nunito": "^6.0.0",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.14",
+    "astro": "^7.5.1",
     "satteri": "^0.11.7",
     "tailwindcss": "^4.3.5"
   },
@@ -18,14 +19,16 @@
     "dev": "astro dev",
     "build": "astro build",
     "check": "bun run build && tsc --noEmit && bun test",
-    "deploy": "BLOOM_DOCS_DIR=github bun run build && wrangler deploy",
+    "deploy": "BLOOM_DOCS_DIR=github bun run build && cf deploy --prebuilt",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "generate-types": "cf workers types"
   },
   "type": "module",
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0",
     "@types/bun": "^1.5.0",
-    "typescript": "^7.1.2",
-    "wrangler": "^4.99.0"
+    "cf": "^1.4.0",
+    "typescript": "^7.1.2"
   }
 }

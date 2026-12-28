@@ -13,15 +13,16 @@ test("quick start keeps the read and write commands separate", () => {
 
 test("built pages have unique IDs and working internal links", async () => {
   const origin = "https://bloom.proudhater.win";
+  const assets = ".cloudflare/output/v1/workers/default/assets";
   const pages = new Map<string, Set<string>>();
   const links: { from: string; url: URL }[] = [];
 
-  for await (const file of new Bun.Glob("**/index.html").scan("dist")) {
+  for await (const file of new Bun.Glob("**/index.html").scan(assets)) {
     const from = "/" + file.slice(0, -"index.html".length);
     const ids = new Set<string>();
     pages.set(from, ids);
-    const html = await Bun.file(`dist/${file}`).text();
-    new HTMLRewriter()
+    const html = Bun.file(`${assets}/${file}`);
+    await new HTMLRewriter()
       .on("[id]", {
         element(node) {
           const id = node.getAttribute("id")!;
@@ -35,7 +36,8 @@ test("built pages have unique IDs and working internal links", async () => {
           if (url.origin === origin) links.push({ from, url });
         },
       })
-      .transform(html);
+      .transform(new Response(html))
+      .text();
   }
 
   expect(pages.has("/")).toBe(true);
