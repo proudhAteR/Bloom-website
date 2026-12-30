@@ -1,5 +1,20 @@
 import { expect, test } from "bun:test";
+import { markdownToHtml } from "satteri";
 import { quickSteps } from "../src/data/quickstart";
+import { docsHastPlugin } from "../src/lib/docs-markdown-plugin.mjs";
+
+test("scrollable tables preserve rewritten documentation links", async () => {
+  const markdown = [
+    "| Setting |",
+    "| --- |",
+    "| [Supported lines](./supported-formats.md#supported-lines) |",
+  ].join("\n");
+
+  const { html } = await markdownToHtml(markdown, { hastPlugins: [docsHastPlugin] });
+
+  expect(html).toMatch(/<div class="table-scroll"[^>]*><table>/);
+  expect(html).toContain('<td><a href="/docs/supported-formats/#supported-lines">Supported lines</a></td>');
+});
 
 test("quick start keeps the read and write commands separate", () => {
   const steps = quickSteps("install");

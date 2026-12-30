@@ -88,9 +88,10 @@ export const docsHastPlugin = defineHastPlugin({
       }
 
       if (node.tagName === "table") {
-        ctx.replaceNode(
+        // Wrap the original table so Sätteri can also rewrite links inside it.
+        ctx.wrapNode(
           node,
-          element("div", { className: ["table-scroll"], tabIndex: 0, role: "group", ariaLabel: "Scrollable table" }, [node]),
+          element("div", { className: ["table-scroll"], tabIndex: 0, role: "group", ariaLabel: "Scrollable table" }),
         );
         return;
       }
