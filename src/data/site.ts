@@ -16,6 +16,7 @@ export const site = {
 
   links: {
     github: repo,
+    releases: `${repo}/releases`,
     readme: `${repo}#readme`,
     issues: `${repo}/issues`,
     license: `${repo}/blob/main/LICENSE`,

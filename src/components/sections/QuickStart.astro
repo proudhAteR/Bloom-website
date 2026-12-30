@@ -1,19 +1,12 @@
 ---
+import Button from "@/components/ui/Button.astro";
 import Container from "@/components/ui/Container.astro";
 import CopyBlock from "@/components/ui/CopyBlock.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import Sparkle from "@/components/ui/Sparkle.astro";
 import { quickSteps } from "@/data/quickstart";
-import { getDocs, docHref } from "@/lib/docs";
-
-// Share the install command with /docs/installation/.
-const guide = (await getDocs()).find((doc) => doc.id === "installation");
-const instructions = guide?.body ?? "";
-const install = instructions.match(/^```sh\r?\n(git clone [\s\S]*?)^```/m)?.[1]?.trim();
-if (!install?.includes("./install.sh")) {
-  throw new Error("Expected the install command in docs/installation.md");
-}
-const steps = quickSteps(install);
+import { site } from "@/data/site";
+import { docHref } from "@/lib/docs";
 ---
 
 <section id="quickstart" class="landing-section relative">
@@ -28,7 +21,7 @@ const steps = quickSteps(install);
     <!-- Share rows for the number, heading, description, terminal and guide link. -->
     <ol class="landing-grid lg:grid-cols-3 lg:gap-y-0">
       {
-        steps.map((step, index) => (
+        quickSteps.map((step, index) => (
           <li class="flex min-w-0 flex-col border-2 border-ink bg-cream p-5 shadow-sticker sm:grid sm:p-6 sm:max-lg:grid-cols-2 sm:max-lg:gap-x-6 lg:row-span-5 lg:grid-cols-1 lg:grid-rows-subgrid">
             <div class="flex items-center justify-between gap-3">
               <span class="inline-flex size-11 items-center justify-center border-2 border-ink bg-petal font-display text-xl leading-none font-black text-rose-deep italic">
@@ -42,14 +35,32 @@ const steps = quickSteps(install);
             </h3>
             <p class="mt-3 text-[15px] leading-relaxed text-mulberry">{step.body}</p>
 
-            <div class="max-sm:mt-5 sm:max-lg:col-start-2 sm:max-lg:row-start-1 sm:max-lg:row-span-3 sm:max-lg:self-start lg:contents">
-              <div class="min-w-0 space-y-3 lg:mt-5">
-                <CopyBlock code={step.code} label={step.apply ? "Check" : "Terminal"} />
-                {step.apply && <CopyBlock code={step.apply} label="Apply" />}
-              </div>
-              <a href={docHref(step.guide)} class="mt-4 block text-sm font-bold text-rose-deep underline underline-offset-4">
-                {step.link}
-              </a>
+            <div class="flex flex-col max-sm:mt-5 sm:max-lg:col-start-2 sm:max-lg:row-start-1 sm:max-lg:row-span-3 lg:contents">
+              {step.code ? (
+                <>
+                  <div class="min-w-0 space-y-3 lg:mt-5">
+                    <CopyBlock code={step.code} label={step.apply ? "Check" : "Terminal"} />
+                    {step.apply && <CopyBlock code={step.apply} label="Apply" />}
+                  </div>
+                  <a href={docHref(step.guide)} class="mt-4 block text-sm font-bold text-rose-deep underline underline-offset-4">
+                    {step.link}
+                  </a>
+                </>
+              ) : (
+                <>
+                  <div class="border-l-4 border-butter bg-butter-soft p-4 lg:mt-5 lg:self-start">
+                    <p class="font-extrabold text-ink">Need a specific version?</p>
+                    <p class="mt-1 text-[15px] leading-relaxed text-mulberry">
+                      Open <a href={site.links.releases} class="font-bold text-rose-deep underline underline-offset-4">Bloom’s GitHub releases</a> and select the release that matches the version you need.
+                    </p>
+                  </div>
+                  <footer class="mt-auto pt-5">
+                    <Button href={docHref(step.guide)} icon="arrow-right">
+                      {step.link}
+                    </Button>
+                  </footer>
+                </>
+              )}
             </div>
           </li>
         ))
