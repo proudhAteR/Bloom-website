@@ -16,6 +16,23 @@ test("scrollable tables preserve rewritten documentation links", async () => {
   expect(html).toContain('<td><a href="/docs/supported-formats/#supported-lines">Supported lines</a></td>');
 });
 
+const assets = ".cloudflare/output/v1/workers/default/assets";
+
+test("the landing page quick start shows the Homebrew install commands", async () => {
+  let commands = "";
+  await new HTMLRewriter()
+    .on("#quickstart pre code", {
+      text(chunk) {
+        commands += chunk.text;
+      },
+    })
+    .transform(new Response(Bun.file(`${assets}/index.html`)))
+    .text();
+
+  expect(commands).toContain("brew install proudhater/tap/bloom");
+  expect(commands).not.toContain("git clone");
+});
+
 test("quick start keeps the read and write commands separate", () => {
   const steps = quickSteps("install");
   expect(steps.map((step) => step.code)).toEqual([
@@ -28,7 +45,6 @@ test("quick start keeps the read and write commands separate", () => {
 
 test("built pages have unique IDs and working internal links", async () => {
   const origin = "https://bloom.proudhater.win";
-  const assets = ".cloudflare/output/v1/workers/default/assets";
   const pages = new Map<string, Set<string>>();
   const links: { from: string; url: URL }[] = [];
 

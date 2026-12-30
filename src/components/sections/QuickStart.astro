@@ -6,12 +6,12 @@ import Sparkle from "@/components/ui/Sparkle.astro";
 import { quickSteps } from "@/data/quickstart";
 import { getDocs, docHref } from "@/lib/docs";
 
-// Share the install command with /docs/installation/.
+// Keep the copyable Homebrew commands in sync with /docs/installation/.
 const guide = (await getDocs()).find((doc) => doc.id === "installation");
 const instructions = guide?.body ?? "";
-const install = instructions.match(/^```sh\r?\n(git clone [\s\S]*?)^```/m)?.[1]?.trim();
-if (!install?.includes("./install.sh")) {
-  throw new Error("Expected the install command in docs/installation.md");
+const install = instructions.match(/^```sh\r?\n(brew tap [\s\S]*?)^```/m)?.[1]?.trim();
+if (!install?.includes("brew install ")) {
+  throw new Error("Expected Homebrew install commands in docs/installation.md");
 }
 const steps = quickSteps(install);
 ---

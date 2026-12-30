@@ -10,8 +10,8 @@ export interface QuickStep {
 export function quickSteps(install: string): QuickStep[] {
   return [
     {
-      title: "Install Bloom",
-      body: "On macOS or Linux, install Git and Bun first. Then run these commands in your terminal.",
+      title: "Install with Homebrew",
+      body: "On macOS or Linux, review the formula linked in the guide before installing. Skip the second line if Homebrew doesn’t support “brew trust”.",
       code: install,
       guide: "installation",
       link: "Installation and updates",
