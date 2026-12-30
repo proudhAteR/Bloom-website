@@ -18,29 +18,29 @@ test("scrollable tables preserve rewritten documentation links", async () => {
 
 const assets = ".cloudflare/output/v1/workers/default/assets";
 
-test("the landing page quick start shows the Homebrew install commands", async () => {
-  let commands = "";
+test("the first quick start step links to the installation guide without embedding commands", async () => {
+  const actions: string[] = [];
+  let step = 0;
   await new HTMLRewriter()
-    .on("#quickstart pre code", {
-      text(chunk) {
-        commands += chunk.text;
+    .on("#quickstart li", { element() { step++; } })
+    .on("#quickstart a, #quickstart pre", {
+      element(node) {
+        if (step === 1) actions.push(node.getAttribute("href") ?? node.tagName);
       },
     })
     .transform(new Response(Bun.file(`${assets}/index.html`)))
     .text();
 
-  expect(commands).toContain("brew install proudhater/tap/bloom");
-  expect(commands).not.toContain("git clone");
+  expect(actions).toEqual(["/docs/installation/"]);
 });
 
 test("quick start keeps the read and write commands separate", () => {
-  const steps = quickSteps("install");
-  expect(steps.map((step) => step.code)).toEqual([
-    "install",
+  expect(quickSteps.map((step) => step.code)).toEqual([
+    undefined,
     "bloom edit",
     "bloom peek -q 'font.face'",
   ]);
-  expect(steps.at(-1)?.apply).toBe("bloom apply");
+  expect(quickSteps.at(-1)?.apply).toBe("bloom apply");
 });
 
 test("built pages have unique IDs and working internal links", async () => {
