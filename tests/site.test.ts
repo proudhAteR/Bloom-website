@@ -18,7 +18,7 @@ test("scrollable tables preserve rewritten documentation links", async () => {
 
 const assets = ".cloudflare/output/v1/workers/default/assets";
 
-test("the first quick start step links to the installation guide without embedding commands", async () => {
+test("quick start links to releases and keeps the installation guide in the card footer", async () => {
   const actions: string[] = [];
   let step = 0;
   await new HTMLRewriter()
@@ -28,10 +28,15 @@ test("the first quick start step links to the installation guide without embeddi
         if (step === 1) actions.push(node.getAttribute("href") ?? node.tagName);
       },
     })
+    .on("#quickstart footer a", {
+      element(node) {
+        if (step === 1) expect(node.getAttribute("href")).toBe("/docs/installation/");
+      },
+    })
     .transform(new Response(Bun.file(`${assets}/index.html`)))
     .text();
 
-  expect(actions).toEqual(["/docs/installation/"]);
+  expect(actions).toEqual(["https://github.com/proudhAteR/bloom/releases", "/docs/installation/"]);
 });
 
 test("quick start keeps the read and write commands separate", () => {
